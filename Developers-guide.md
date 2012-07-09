@@ -33,7 +33,7 @@ Local Package Setup
 Install gd, libffi, openldap, ImageMagick
 ```
 
-[[Set up OpenLDAP]]
+[[Setting up OpenLDAP]]
 
 then follow the instructions it provides
 
