@@ -79,7 +79,6 @@ rails s
 * Ruby on Rails application (the application has been tested on Apache with Passenger (mod_rails), but can be run on your preferred deployment stack).
 * PostgreSQL database (other databases can be supported).
 * File system (when batch files are uploaded, they are stored on the file system prior to being processed)
-* Delayed job (this is a daemon process that runs in the background and processes incoming batch files - since the processing is quite intensive we don't do it in the web app).
 
 # Navigating The Code
 AcData is a Ruby on Rails (3.0) application so it follows the standard Rails application layout. Refer to the official Rails guides if you need an explanation of the directory layout.
