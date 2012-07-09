@@ -32,10 +32,9 @@ Local Package Setup
 ```
 Install gd, libffi, openldap, ImageMagick
 ```
+then follow the instructions it provides
 
 You'll also need to set up OpenLDAP. See [[Setting up OpenLDAP]] for more information.
-
-then follow the instructions it provides
 
 ## Set up ACData
 Create a gemset in RVM
