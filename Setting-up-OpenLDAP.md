@@ -1,0 +1,100 @@
+# OpenLDAP Installation
+
+
+### CentOS/RedHat Distributions
+
+```
+$ sudo yum install openldap-servers openldap-clients
+```
+Then follow the editing instructions
+
+### Ubuntu/Debian Distributions and Mac OS X
+
+Make sure you have the bdb (Berkeley DB Util and DB Dev - user Synaptic Package Manager to find them or for Mac see below) development package installed. (libdb-dev, db*-util)
+
+Download the latest [OpenLDAP release](http://www.openldap.org/software/download/)
+
+```
+$ tar zxf openldap-x.x.x.tgz
+$ cd openldap-x.x.x
+$ ./configure
+$ make depend
+$ make
+$ sudo make install
+```
+
+### Configuration Files
+
+```
+$ slappasswd
+```
+follow the prompts, copy the generated password string
+
+Edit the configuration file
+
+CentOS/Redhat: `/etc/openldap/slapd.conf`
+
+Ubuntu/Mac OS X: `/usr/local/etc/openldap/slapd.conf`
+
+(on Mac/Ubuntu you _may_ need to copy slapd.conf.example into slapd.conf)
+
+change suffix to fit your organisation (eg dc=localhost)
+change rootdn to reflect the change you made to suffix (e.g "cn=admin,dc=localhost")
+change the rootpw to be the encrypted string generated above
+
+Copy the file /etc/openldap/DB_CONFIG.example and put it into /var/lib/ldap as DB_CONFIG.
+
+### Start the ldap server
+
+Redhat based Linux:
+
+
+```
+$ sudo service ldap start
+```
+
+Ensure ldap service starts even after server reboot
+
+```
+$ sudo chkconfig --level 345 ldap on
+```
+
+Ubuntu and Mac OS X
+
+
+```
+sudo /usr/local/libexec/slapd
+```
+
+### Testing
+
+Using `rake db:populate` will build a up the necessary directory structure in your local LDAP instance for development.
+
+Then you can do a test query:
+
+`ldapsearch \-D 'cn=admin,dc=localhost' \-W \-x \-b 'o=test,dc=localhost'`
+
+### Installing Berkeley DB on Mac
+
+Download from [[http://download.oracle.com/berkeley-db/db-4.8.30.tar.gz]] and unpack, then run the following commands:
+
+
+```
+cd db-4.8.30/build_unix/
+../dist/configure LDFLAGS='-arch x86_64 -arch i386' CFLAGS='-arch x86_64 -arch i386'
+make
+sudo make install
+
+check that its worked using:
+/usr/local/BerkeleyDB.4.8/bin/db_archive -V
+
+set some flags:
+CPPFLAGS="-I/usr/local/BerkeleyDB.4.8/include"
+export CPPFLAGS
+LDFLAGS="-L/usr/local/lib -L/usr/local/BerkeleyDB.4.8/lib -R/usr/local/BerkeleyDB.4.8/lib"
+export LDFLAGS
+LD_LIBRARY_PATH="/usr/local/BerkeleyDB.4.8/lib"
+export LD_LIBRARY_PATH
+
+then run the open ldap steps as per the above instructions
+```
