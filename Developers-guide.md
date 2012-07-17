@@ -69,6 +69,34 @@ Create database, run seed and populate scripts (creates test data in local dev e
 rake db:setup
 rake db:seed db:populate
 ```
+
+Update the deploy config.
+This file should be located in /data/acdata_deploy_config.yml
+```
+eln_url:  
+eln_uid:
+nmr: # provide details of the NMR FTP server
+  ftp_host:
+  ftp_user:
+  ftp_password:
+  download_dir: # the local folder where NMR folders from the FTP server will be copied to
+aperio:
+  base_url:
+  project_list_url: # The url should link to the page that lists the projects along with their ACData IDs
+  export_data_url: # The url should link to where you can export CSVs for the Project table
+  slide_thumbnail_url: # The url should provide the parameters that gives the slide thumbnail from the Aperio imageserver
+  label_thumbnail_url: # The url should provide the parameters that gives the label thumbnail from the Aperio imageserver
+  username: # the account will hold all the slide datasets that are synced between ACData and the Aperio server
+  password:
+  instrument_name: 
+  slide_file_type:
+  label_file_type:
+  dataserver: # details of the Aperio data server for syncing projects from ACData to the Aperio server
+    url:
+    port:
+
+```
+
 Start up a local server, then have a look around at http://localhost:3000
 ```
 rails s
