@@ -71,7 +71,7 @@ rake db:seed db:populate
 ```
 
 Update the deploy config.
-This file should be located in /data/acdata_deploy_config.yml
+This file should be located in `/data/acdata_deploy_config.yml`
 ```
 eln_url:  
 eln_uid:
