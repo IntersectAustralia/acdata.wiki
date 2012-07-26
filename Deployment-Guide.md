@@ -74,10 +74,10 @@ PassengerRoot /home/intersect/.rvm/gems/ruby-1.9.3-p194@acdata/gems/passenger-3.
 PassengerRuby /home/acdata/acdata-web/current/script/production_ruby_with_env
 
 RailsEnv production
-<Directory /home/acdata/acdata-web/current/public>
+&lt;Directory /home/acdata/acdata-web/current/public&gt;
     AllowOverride all
     Options -MultiViews
-</Directory>
+&lt;/Directory&gt;
 </pre>
 
 # Server Installation
@@ -104,9 +104,12 @@ Create a user for the application to run as, e.g.
 
 Install the following RPMs:
 
-<code>
-yum install gcc gcc-c++ patch readline readline-devel zlib zlib-devel libyaml-devel libffi-devel openssl openssl-devel make bzip2 autoconf automake libtool bison httpd httpd-devel apr-devel apr-util-devel mod_ssl mod_xsendfile ntp postgresql84 postgresql84-libs postgresql84-server postgresql84-devel curl curl-devel openssl openssl-devel tzdata libxml2 libxml2-devel libxslt libxslt-devel sqlite-devel git
-</code>
+<pre>
+yum install gcc gcc-c++ patch readline readline-devel zlib zlib-devel libyaml-devel libffi-devel \
+openssl openssl-devel make bzip2 autoconf automake libtool bison httpd httpd-devel apr-devel apr-util-devel \
+mod_ssl mod_xsendfile ntp postgresql84 postgresql84-libs postgresql84-server postgresql84-devel \ 
+curl curl-devel openssl openssl-devel tzdata libxml2 libxml2-devel libxslt libxslt-devel sqlite-devel git
+</pre>
 
 Initialise the PostgreSQL server if it hasn't been done previously, i.e.
 
@@ -118,34 +121,34 @@ While not necessary, we highly recommend you install the [Ruby Version Manager|h
 
 *As the user you created* (e.g. acdata, not root), install rvm:
 
-<code>
+<pre>
 acdata@host $ curl -L get.rvm.io | bash -s stable
 acdata@host $ source ~/.rvm/scripts/rvm
-</code>
+</pre>
 
 Install Ruby. The web application was built against 1.9.3-p194. While it will probably will work with later versions, you would need to regression test it to be certain. Even minor version number changes in Ruby can break some compatibility.
 
-<code>
+<pre>
 acdata@host $ rvm install ruby-1.9.3-p194
 acdata@host $ rvm use ruby-1.9.2-p194
-</code>
+</pre>
 
 Create a gemset, and then install bundler and passenger
 
-<code>
+<pre>
 acdata@host $ rvm use @acdata --create
 acdata@host $ gem install bundler -v 1.0.20
 acdata@host $ gem install passenger
 acdata@host $ passenger-install-apache2-module
-</code>
+</pre>
 
 Take note of the Apache configuration directives issued by Passenger. E.g.
 
-<code>
+<pre>
 LoadModule passenger_module /home/acdata/.rvm/gems/ruby-1.9.3-p194@acdata/gems/passenger-3.0.12/ext/apache2/mod_passenger.so
 PassengerRoot /home/acdata/.rvm/gems/ruby-1.9.3-p194@acdata/gems/passenger-3.0.12
 PassengerRuby /home/acdata/.rvm/wrappers/ruby-1.9.3-p194@acdata/ruby
-</code>
+</pre>
 
 *Don't cut and paste the above.*
 
@@ -155,7 +158,7 @@ The paths to passenger in particular will be used when updating the Apache confi
 
 Create a role to be used to access the database. You'll need to be the postgres user. The default role in the web application's configuration file is "acdata". 
 
-<code>
+<pre>
 $ su - postgres
 postgres@host $ createuser -U postgres -P acdata
 Enter password for new role: [password]
@@ -163,11 +166,24 @@ Enter it again: [password]
 Shall the new role be a superuser? (y/n) n
 Shall the new role be allowed to create databases? (y/n) y
 Shall the new role be allowed to create more new roles? (y/n) n
-</code>
+</pre>
 
 ## Deploying
 
-Ensure that the Apache user can read the web application files. Assuming the user you created has their own group, and the group has read permission to the web application files (the ones you unzipped), then you could add the Apache user to the group.
+First time, from your development environment:
+
+<pre>
+$ cap production deploy:setup
+$ cap production deploy:update
+</pre>
+
+Ensure that the Apache user can read the web application files. Assuming the user you created has their own group, and the group has read permission to the web application files (e.g. /home/acdata/acdata-web), then you could add the Apache user to the group.
+
+Subsequent deployments will generally only need 
+
+<pre>
+$ cap production deploy:update
+</pre>
 
 ## Post Installation
 
