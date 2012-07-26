@@ -1,1 +1,179 @@
-TODO
+This application has been successfully deployed using the following environment:
+
+* RedHat Enterprise Linux 5.2 (CentOS 5.x was used for development and QA environments)
+* PostgreSQL 8.4
+* Apache 2.2.x
+
+This guide assumes you are using a functionally similar setup.
+
+# Preparation
+
+## Fork the Repository
+
+Unless you are installing this on the exact same host, you will need to change some of the configuration. Create a [fork](https://help.github.com/articles/fork-a-repo) of this repository that you can make and commit your changes in.
+
+## Prepare a Development Environment to Deploy From
+
+You will need a Unix-like environment to clone your fork of this application to. Follow the [Developer Guide](Developers-guide) to prepare your environment. Make sure that you clone your fork
+
+## Edit Configuration
+
+* capistrano
+* Apache
+* Database
+* Hostname
+* email addresses
+* LDAP
+* NMR
+* MemRE
+* Aperio
+
+The codebase has configuration files with some default settings that need to altered.
+
+### Application Configuration Files
+
+In <tt>config/acdata_config.yml</tt> edit to following lines to set the desired email addresses:
+
+<code>
+password_reset_email_sender: pwd-reset@HOSTNAME
+account_request_user_status_email_sender: account-status@HOSTNAME
+account_request_admin_notification_sender: account-request@HOSTNAME
+</code>
+
+In <tt>config/initializers/devise.rb</tt> edit the line for the sender email address:
+
+{noformat}
+config.mailer_sender = "noreply@HOSTNAME"
+{noformat}
+
+### Database Configuration File
+In <tt>config/database.yml</tt> edit the database configuration. Set the password for the *non-production* sections and if needed change the username, host or other settings:
+
+{noformat}
+production:
+adapter: postgresql
+host: localhost
+database: acdata
+username: acdata
+password: ******
+pool: 5
+timeout: 5000
+{noformat}
+
+### Apache Configuration File
+
+## Apache Web Server Configuration
+
+You will need to alter the Apache configuration file to reflect the version of Passenger you installed, your IP, the paths to your TLS certificates (if any), and other settings as needed.
+
+In <tt>config/httpd/</tt> are Apache configuration files for production, staging and qa servers. The appropriate one is deployed into <tt>/etc/httpd/conf.d/rails_acdata.conf</tt>.
+
+Of all the configuration, only the following is absolutely essential
+
+<code>
+LoadModule passenger_module /home/intersect/.rvm/gems/ruby-1.9.3-p194@acdata/gems/passenger-3.0.11/ext/apache2/mod_passenger.so
+PassengerRoot /home/intersect/.rvm/gems/ruby-1.9.3-p194@acdata/gems/passenger-3.0.11
+PassengerRuby /home/acdata/acdata-web/current/script/production_ruby_with_env
+
+RailsEnv production
+<Directory /home/acdata/acdata-web/current/public>
+    AllowOverride all
+    Options -MultiViews
+</Directory>
+</code>
+
+# Server Installation
+
+## Assumed Server Preparation
+
+You have installed:
+
+* RHEL5/CentOS 5 or later with the standard "Server" packages.
+* the [EPEL|http://fedoraproject.org/wiki/EPEL] yum repository.
+* Postfix (or equivalent MTA), or else have an SMTP server that will accept connections from this server.
+
+Disable selinux, unless you are willing to add all the policy allow rules for the application. The list of rules is not covered here. Use a tool like [audit2allow](http://wiki.centos.org/HowTos/SELinux) to obtain this once you have set up the application.
+
+The firewall should allow incoming traffic to http (80) and https (443) ports.
+
+You should have TLS certificates and have installed them on the server.
+
+## Server Set Up
+
+Create a user for the application to run as, e.g.
+
+<code>root@host $ useradd acdata</code>
+
+Install the following RPMs:
+
+<code>
+yum install gcc gcc-c++ patch readline readline-devel zlib zlib-devel libyaml-devel libffi-devel openssl openssl-devel make bzip2 autoconf automake libtool bison httpd httpd-devel apr-devel apr-util-devel mod_ssl mod_xsendfile ntp postgresql84 postgresql84-libs postgresql84-server postgresql84-devel curl curl-devel openssl openssl-devel tzdata libxml2 libxml2-devel libxslt libxslt-devel sqlite-devel git
+</code>
+
+Initialise the PostgreSQL server if it hasn't been done previously, i.e.
+
+<code>
+root@host $ service postgresql initdb
+</code>
+
+While not necessary, we highly recommend you install the [Ruby Version Manager|https://rvm.io/] (rvm). It enables you to install specific versions of Ruby and Rubygems without affecting the system version of Ruby.
+
+*As the user you created* (e.g. acdata, not root), install rvm:
+
+<code>
+acdata@host $ curl -L get.rvm.io | bash -s stable
+acdata@host $ source ~/.rvm/scripts/rvm
+</code>
+
+Install Ruby. The web application was built against 1.9.3-p194. While it will probably will work with later versions, you would need to regression test it to be certain. Even minor version number changes in Ruby can break some compatibility.
+
+<code>
+acdata@host $ rvm install ruby-1.9.3-p194
+acdata@host $ rvm use ruby-1.9.2-p194
+</code>
+
+Create a gemset, and then install bundler and passenger
+
+<code>
+acdata@host $ rvm use @acdata --create
+acdata@host $ gem install bundler -v 1.0.20
+acdata@host $ gem install passenger
+acdata@host $ passenger-install-apache2-module
+</code>
+
+Take note of the Apache configuration directives issued by Passenger. E.g.
+
+<code>
+LoadModule passenger_module /home/acdata/.rvm/gems/ruby-1.9.3-p194@acdata/gems/passenger-3.0.12/ext/apache2/mod_passenger.so
+PassengerRoot /home/acdata/.rvm/gems/ruby-1.9.3-p194@acdata/gems/passenger-3.0.12
+PassengerRuby /home/acdata/.rvm/wrappers/ruby-1.9.3-p194@acdata/ruby
+</code>
+
+*Don't cut and paste the above.*
+
+The paths to passenger in particular will be used when updating the Apache configuration for the web application.
+
+## Database Setup
+
+Create a role to be used to access the database. You'll need to be the postgres user. The default role in the web application's configuration file is "acdata". 
+
+<code>
+$ su - postgres
+postgres@host $ createuser -U postgres -P acdata
+Enter password for new role: [password]
+Enter it again: [password]
+Shall the new role be a superuser? (y/n) n
+Shall the new role be allowed to create databases? (y/n) y
+Shall the new role be allowed to create more new roles? (y/n) n
+</code>
+
+## Deploying
+
+Ensure that the Apache user can read the web application files. Assuming the user you created has their own group, and the group has read permission to the web application files (the ones you unzipped), then you could add the Apache user to the group.
+
+## Post Installation
+
+Check that you can successfully visit the site at the hostname or IP you configured.
+
+If you have problems you can check both the Apache logs and also web application logs in the logs directory under the acdata directory (e.g. under /home/acdata/acdata-web/shared/log).
+
