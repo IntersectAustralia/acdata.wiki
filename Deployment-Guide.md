@@ -257,6 +257,57 @@ Authentication is via LDAP. The UNSW instance of ACData uses the UNSW ActiveDire
 
 If you are using another directory for authentication then change the configuration in <tt>config/ldap.yml</tt> appropriately.
 
+## Commit Your Changes to Your Repository
+
+On your local machine review the files you've changed:
+
+<pre>
+user@local $ git status
+# On branch master
+# Changed but not updated:
+#   (use "git add <file>..." to update what will be committed)
+#   (use "git checkout -- <file>..." to discard changes in working directory)
+#
+#	modified:   config/acdata_config.yml
+#	modified:   config/environments/production.rb
+#	modified:   config/httpd/production_rails_acdata.conf
+#	modified:   config/initializers/devise.rb
+#
+no changes added to commit (use "git add" and/or "git commit -a")
+<pre>
+
+<pre>
+user@local $ git add .
+user@local $ git status
+# On branch master
+# Changes to be committed:
+#   (use "git reset HEAD <file>..." to unstage)
+#
+#	modified:   config/acdata_config.yml
+#	modified:   config/environments/production.rb
+#	modified:   config/httpd/production_rails_acdata.conf
+#	modified:   config/initializers/devise.rb
+#
+</pre>
+
+<pre>
+user@local $ git commit -m "Configuration changes for new deployment" .
+[master 8096f2a] Configuration changes for new deployment
+ 4 files changed, 37 insertions(+), 68 deletions(-)
+ rewrite config/httpd/production_rails_acdata.conf (90%)
+</pre>
+
+<pre>
+user@local $ git push
+Counting objects: 19, done.
+Delta compression using up to 2 threads.
+Compressing objects: 100% (10/10), done.
+Writing objects: 100% (10/10), 1.03 KiB, done.
+Total 10 (delta 9), reused 0 (delta 0)
+To git@github.com:seandmccarthy/acdata.git
+   0ff4e53..8096f2a  master -> master
+</pre>
+
 ## Deploying
 
 First time, from your development environment:
