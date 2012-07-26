@@ -216,6 +216,8 @@ pool: 5
 timeout: 5000
 </pre>
 
+You can leave the password as '******' as you'll be prompted to give the actual password when running the deploy script.
+
 ### Apache Configuration File
 
 You will need to alter the Apache configuration file to reflect the version of Passenger you installed, your IP, the paths to your TLS certificates (if any), and other settings as needed.
