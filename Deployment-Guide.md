@@ -91,6 +91,8 @@ You'll need a place that the user you created (e.g. acdata) can write files to. 
 You need a directory for project data, rda (RIF-CS) records, and MemRE exports. E.g.
 
 <pre>
+acdata@host $ pwd
+/home/acdata
 acdata@host $ mkdir -p data/projects data/rda data/memre
 </pre>
 
@@ -139,7 +141,6 @@ You will be editing
 * Database configuration
 * Apache configuration
 * Authentication System Configuration (LDAP)
-
 
 ### Application Configuration Files
 
@@ -240,6 +241,10 @@ RailsEnv production
 You'll almost certainly want to have some form of https virtualhost configuration though, to at least keep your passwords from being intercepted when you login.
 
 ### Authentication System Configuration (LDAP)
+
+Authentication is via LDAP. The UNSW instance of ACData uses the UNSW ActiveDirectory instance for authentication (which is only accessible to certain hosts on the UNSW network).
+
+If you are using another directory for authentication then change the configuration in <tt>config/ldap.yml</tt> appropriately.
 
 ## Deploying
 
