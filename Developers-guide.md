@@ -19,7 +19,7 @@ rvm install ruby-1.9.3-p194
 ```
 Install PostgreSQL (Centos)
 ```
-sudo apt-get install postgresql pgadmin3
+sudo yum install postgresql84 postgresql84-server
 sudo /etc/init.d/postgresql start
 ```
 Install PostgreSQL (Mac)
@@ -54,17 +54,20 @@ Install required gems
 ```
 bundle install
 ```
-Set your PostgreSQL user
+Setup your PostgreSQL user
 ```
 sudo su - postgres
 createuser -P acdata
 $ => Enter password for new role: acdata
 $ => Enter it again: acdata
-$ => Shall the new role be a superuser? (y/n) y
+Shall the new role be a superuser? (y/n) n
+Shall the new role be allowed to create databases? (y/n) y
+Shall the new role be allowed to create more new roles? (y/n) n
+
 createdb acdata-dev
 createdb acdata-test
 ```
-Create database, run seed and populate scripts (creates test data in local dev environment)
+Create database schema, run seed and populate scripts (creates test data in local dev environment)
 ```
 rake db:setup
 rake db:seed db:populate
@@ -80,6 +83,7 @@ nmr: # provide details of the NMR FTP server
   ftp_user:
   ftp_password:
   download_dir: # the local folder where NMR folders from the FTP server will be copied to
+aperio_mock: true
 aperio:
   base_url:
   project_list_url: # The url should link to the page that lists the projects along with their ACData IDs
@@ -108,7 +112,7 @@ rails s
 * File system (when batch files are uploaded, they are stored on the file system prior to being processed)
 
 # Navigating The Code
-AcData is a Ruby on Rails (3.0) application so it follows the standard Rails application layout. Refer to the official Rails guides if you need an explanation of the directory layout.
+ACData is a Ruby on Rails (3.0) application so it follows the standard Rails application layout. Refer to the official Rails guides if you need an explanation of the directory layout.
 Some key libraries we use are:
 * Devise (authentication)
 * Cancan (authorisation)
