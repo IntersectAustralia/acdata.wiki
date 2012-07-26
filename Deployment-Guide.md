@@ -34,22 +34,22 @@ The codebase has configuration files with some default settings that need to alt
 
 In <tt>config/acdata_config.yml</tt> edit to following lines to set the desired email addresses:
 
-<code>
+<pre>
 password_reset_email_sender: pwd-reset@HOSTNAME
 account_request_user_status_email_sender: account-status@HOSTNAME
 account_request_admin_notification_sender: account-request@HOSTNAME
-</code>
+</pre>
 
 In <tt>config/initializers/devise.rb</tt> edit the line for the sender email address:
 
-{noformat}
+<code>
 config.mailer_sender = "noreply@HOSTNAME"
-{noformat}
+</code>
 
 ### Database Configuration File
 In <tt>config/database.yml</tt> edit the database configuration. Set the password for the *non-production* sections and if needed change the username, host or other settings:
 
-{noformat}
+<pre>
 production:
 adapter: postgresql
 host: localhost
@@ -58,7 +58,7 @@ username: acdata
 password: ******
 pool: 5
 timeout: 5000
-{noformat}
+</pre>
 
 ### Apache Configuration File
 
@@ -68,7 +68,7 @@ Under <tt>config/httpd/</tt> are Apache configuration files for production, stag
 
 Of all the configuration, only the following is absolutely essential:
 
-<code>
+<pre>
 LoadModule passenger_module /home/intersect/.rvm/gems/ruby-1.9.3-p194@acdata/gems/passenger-3.0.11/ext/apache2/mod_passenger.so
 PassengerRoot /home/intersect/.rvm/gems/ruby-1.9.3-p194@acdata/gems/passenger-3.0.11
 PassengerRuby /home/acdata/acdata-web/current/script/production_ruby_with_env
@@ -78,7 +78,7 @@ RailsEnv production
     AllowOverride all
     Options -MultiViews
 </Directory>
-</code>
+</pre>
 
 # Server Installation
 
