@@ -37,6 +37,8 @@ mod_ssl mod_xsendfile ntp postgresql84 postgresql84-libs postgresql84-server pos
 curl curl-devel openssl openssl-devel tzdata libxml2 libxml2-devel libxslt libxslt-devel sqlite-devel git
 </pre>
 
+Note: We ideally want PostgreSQL >= 8.4. On earlier versions of CentOS you need to specify postgresql84 (obtained from the EPEL library). On later versions of RHEL/CentOS the standard postgresql RPMs are version 8.4 or later. Adjust the above list of packages as needed.
+
 Initialise the PostgreSQL server if it hasn't been done previously, i.e.
 
 <code>
