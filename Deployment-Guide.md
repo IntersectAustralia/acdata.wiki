@@ -6,80 +6,6 @@ This application has been successfully deployed using the following environment:
 
 This guide assumes you are using a functionally similar setup.
 
-# Preparation
-
-## Fork the Repository
-
-Unless you are installing this on the exact same host, you will need to change some of the configuration. Create a [fork](https://help.github.com/articles/fork-a-repo) of this repository that you can make and commit your changes in.
-
-## Prepare a Development Environment to Deploy From
-
-You will need a Unix-like environment to clone your fork of this application to. Follow the [Developer Guide](Developers-guide) to prepare your environment. Make sure that you clone your fork
-
-## Edit Configuration
-
-* capistrano
-* Apache
-* Database
-* Hostname
-* email addresses
-* LDAP
-* NMR
-* MemRE
-* Aperio
-
-The codebase has configuration files with some default settings that need to altered.
-
-### Application Configuration Files
-
-In <tt>config/acdata_config.yml</tt> edit to following lines to set the desired email addresses:
-
-<pre>
-password_reset_email_sender: pwd-reset@HOSTNAME
-account_request_user_status_email_sender: account-status@HOSTNAME
-account_request_admin_notification_sender: account-request@HOSTNAME
-</pre>
-
-In <tt>config/initializers/devise.rb</tt> edit the line for the sender email address:
-
-<code>
-config.mailer_sender = "noreply@HOSTNAME"
-</code>
-
-### Database Configuration File
-In <tt>config/database.yml</tt> edit the database configuration. Set the password for the *non-production* sections and if needed change the username, host or other settings:
-
-<pre>
-production:
-adapter: postgresql
-host: localhost
-database: acdata
-username: acdata
-password: ******
-pool: 5
-timeout: 5000
-</pre>
-
-### Apache Configuration File
-
-You will need to alter the Apache configuration file to reflect the version of Passenger you installed, your IP, the paths to your TLS certificates (if any), and other settings as needed.
-
-Under <tt>config/httpd/</tt> are Apache configuration files for production, staging and qa servers. The appropriate one is deployed into <tt>/etc/httpd/conf.d/rails_acdata.conf</tt>.
-
-Of all the configuration, only the following is absolutely essential:
-
-<pre>
-LoadModule passenger_module /home/intersect/.rvm/gems/ruby-1.9.3-p194@acdata/gems/passenger-3.0.11/ext/apache2/mod_passenger.so
-PassengerRoot /home/intersect/.rvm/gems/ruby-1.9.3-p194@acdata/gems/passenger-3.0.11
-PassengerRuby /home/acdata/acdata-web/current/script/production_ruby_with_env
-
-RailsEnv production
-&lt;Directory /home/acdata/acdata-web/current/public&gt;
-    AllowOverride all
-    Options -MultiViews
-&lt;/Directory&gt;
-</pre>
-
 # Server Installation
 
 ## Assumed Server Preparation
@@ -167,6 +93,92 @@ Shall the new role be a superuser? (y/n) n
 Shall the new role be allowed to create databases? (y/n) y
 Shall the new role be allowed to create more new roles? (y/n) n
 </pre>
+
+# Codebase Preparation
+
+## Fork the Repository
+
+Unless you are installing this on the exact same host, you will need to change some of the configuration. Create a [fork](https://help.github.com/articles/fork-a-repo) of this repository that you can make and commit your changes in.
+
+## Prepare a Development Environment to Deploy From
+
+You will need a Unix-like environment to clone your fork of this application to. Follow the [Developer Guide](Developers-guide) to prepare your environment. Make sure that you clone your fork
+
+## Edit Configuration
+
+* Rails application configuration
+* devise
+* capistrano
+* Apache
+* Database
+* Hostname
+* email addresses
+* LDAP
+* NMR
+* MemRE
+* Aperio
+
+The codebase has configuration files with some default settings that need to altered.
+
+### Application Configuration Files
+
+Edit <tt>config/acdata_config.yml</tt> and set the following:
+
+* account_request_user_status_email_sender
+* account_request_admin_notification_sender
+* ands_publishable_moderator_notification_sender
+* slide_scanning_request_notification_sender
+* slide_scanning_request_admin_email
+* files_root
+* rda_files_root
+* memre_files_root
+* deploy_config_root
+
+Take note of the last four settings as you will need to create these directories on your destination server.
+
+### User Management System Emails
+
+In <tt>config/initializers/devise.rb</tt> edit the line for the sender email address:
+
+<code>
+config.mailer_sender = "changeme@HOSTNAME"
+</code>
+
+### Database Configuration File
+
+In <tt>config/database.yml</tt> edit the database configuration. Set the password for the *non-production* sections and if needed change the username, host or other settings:
+
+<pre>
+production:
+adapter: postgresql
+host: localhost
+database: acdata
+username: acdata
+password: '******'
+pool: 5
+timeout: 5000
+</pre>
+
+### Apache Configuration File
+
+You will need to alter the Apache configuration file to reflect the version of Passenger you installed, your IP, the paths to your TLS certificates (if any), and other settings as needed.
+
+Under <tt>config/httpd/</tt> are Apache configuration files for production, staging and qa servers. The appropriate one is deployed into <tt>/etc/httpd/conf.d/rails_acdata.conf</tt>.
+
+Of all the configuration, only the following is absolutely essential:
+
+<pre>
+LoadModule passenger_module /home/intersect/.rvm/gems/ruby-1.9.3-p194@acdata/gems/passenger-3.0.11/ext/apache2/mod_passenger.so
+PassengerRoot /home/intersect/.rvm/gems/ruby-1.9.3-p194@acdata/gems/passenger-3.0.11
+PassengerRuby /home/acdata/acdata-web/current/script/production_ruby_with_env
+
+RailsEnv production
+&lt;Directory /home/acdata/acdata-web/current/public&gt;
+    AllowOverride all
+    Options -MultiViews
+&lt;/Directory&gt;
+</pre>
+
 
 ## Deploying
 
