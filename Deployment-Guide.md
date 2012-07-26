@@ -84,10 +84,16 @@ The paths to passenger in particular will be used when updating the Apache confi
 
 ## Database Setup
 
+Start the database and ensure it starts automatically on server (re)start.
+
+<pre>
+root@host $ service postgresql start
+root@host $ chkconfig --level 345 postgresql on
+
 Create a role to be used to access the database. You'll need to be the postgres user. The default role in the web application's configuration file is "acdata". 
 
 <pre>
-$ su - postgres
+root@host $ su - postgres
 postgres@host $ createuser -U postgres -P acdata
 Enter password for new role: [password]
 Enter it again: [password]
