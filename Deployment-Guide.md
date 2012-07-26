@@ -274,7 +274,7 @@ user@local $ git status
 #	modified:   config/initializers/devise.rb
 #
 no changes added to commit (use "git add" and/or "git commit -a")
-<pre>
+</pre>
 
 <pre>
 user@local $ git add .
