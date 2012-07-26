@@ -136,14 +136,10 @@ You will be editing
 * Rails application configuration - data paths and email addresses
 * User management emails (Devise)
 * Deployment configuration (Capistrano)
-* Apache configuration
 * Database configuration
-* LDAP configuration
-* NMR
-* MemRE
-* Aperio
+* Apache configuration
+* Authentication System Configuration (LDAP)
 
-The codebase has configuration files with some default settings that need to altered.
 
 ### Application Configuration Files
 
@@ -217,7 +213,9 @@ You will need to alter the Apache configuration file to reflect the version of P
 
 Under <tt>config/httpd/</tt> are Apache configuration files for production, staging and qa servers. The appropriate one is deployed into <tt>/etc/httpd/conf.d/rails_acdata.conf</tt>.
 
-Of all the configuration, only the following is absolutely essential:
+Use the lines output from running <tt>passenger-install-apache2-module</tt> that you should have noted earlier to replace the 3 passenger configuration lines in the <tt>production_rails_acdata.conf</tt> configuration file.
+
+Of all the configuration, only the following is absolutely essential for rails to run:
 
 <pre>
 LoadModule passenger_module /home/intersect/.rvm/gems/ruby-1.9.3-p194@acdata/gems/passenger-3.0.11/ext/apache2/mod_passenger.so
@@ -231,6 +229,9 @@ RailsEnv production
 &lt;/Directory&gt;
 </pre>
 
+You'll almost certainly want to have some form of https virtualhost configuration though, to at least keep your passwords from being intercepted when you login.
+
+### Authentication System Configuration (LDAP)
 
 ## Deploying
 
@@ -252,6 +253,10 @@ $ cap production deploy:update
 ## Post Installation
 
 You will have a bare deployment configuration file called <tt>acdata_deploy_confi</tt> deployed into the <tt>deploy_config_root</tt> directory you configured in the <tt>config/acdata_config.yml</tt> file (e.g. into /home/acdata/data).
+
+* NMR
+* MemRE
+* Aperio
 
 Check that you can successfully visit the site at the hostname or IP you configured.
 
