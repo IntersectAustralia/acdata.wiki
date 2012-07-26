@@ -82,6 +82,12 @@ PassengerRuby /home/acdata/.rvm/wrappers/ruby-1.9.3-p194@acdata/ruby
 
 The paths to passenger in particular will be used when updating the Apache configuration for the web application.
 
+Create the directories that you will use to store the data files (you'll put these path into your configuration file in later steps).
+
+<pre>
+root@host $ mkdir -p data/projects data/rda data/memre
+</pre>
+
 ## Database Setup
 
 Start the database and ensure it starts automatically on server (re)start.
@@ -89,6 +95,7 @@ Start the database and ensure it starts automatically on server (re)start.
 <pre>
 root@host $ service postgresql start
 root@host $ chkconfig --level 345 postgresql on
+</pre>
 
 Create a role to be used to access the database. You'll need to be the postgres user. The default role in the web application's configuration file is "acdata". 
 
