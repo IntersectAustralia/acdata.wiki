@@ -84,9 +84,17 @@ The paths to passenger in particular will be used when updating the Apache confi
 
 Create the directories that you will use to store the data files (you'll put these path into your configuration file in later steps).
 
+## Create Required Directories
+
+You'll need a place that the user you created (e.g. acdata) can write files to. For example if the volume that <tt>/home</tt> is mounted on has sufficient space, you can create these under <tt>/home/acdata/data</tt>
+
+You need a directory for project data, rda (RIF-CS) records, and MemRE exports. E.g.
+
 <pre>
-root@host $ mkdir -p data/projects data/rda data/memre
+acdata@host $ mkdir -p data/projects data/rda data/memre
 </pre>
+
+Take note of these paths as you will need to put them in a configuration file later.
 
 ## Database Setup
 
