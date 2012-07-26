@@ -45,9 +45,9 @@ Install bundler
 ```
 gem install bundler
 ```
-Clone the repository
+Clone your fork of the repository
 ```
-git clone git@github.com:IntersectAustralia/acdata.git
+git clone git@github.com:[your github username]/acdata.git
 cd acdata# accept .rvmrc
 ```
 Install required gems
