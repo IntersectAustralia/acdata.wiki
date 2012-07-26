@@ -155,7 +155,9 @@ Edit <tt>config/acdata_config.yml</tt> and set the following:
 * memre_files_root
 * deploy_config_root
 
-Take note of the last four settings as you will need to create these directories on your destination server.
+<tt>files_root</tt>, <tt>rda_files_root</tt> and <tt>memre_files_root</tt> are the full paths of the directories you created in the _Create Required Directories_ step earlier. 
+
+<tt>deploy_config_root</tt> is the directory where a template configuration file will be installed (and later referenced) that holds sensitive configuration items (like username/password values for external systems that ACData integrates with). This configuration file is detailed in the Post Installation section below. The value of this item should probably be the home directory of the user you created (e.g. /home/acdata).
 
 Edit <tt>config/environments/production.rb</tt> to set the base URL used in links in email sent:
 
