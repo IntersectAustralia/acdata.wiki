@@ -220,7 +220,7 @@ You can leave the password as '******' as you'll be prompted to give the actual 
 
 ### Apache Configuration File
 
-You will need to alter the Apache configuration file to reflect the version of Passenger you installed, your IP, the paths to your TLS certificates (if any), and other settings as needed.
+You will need to alter the Apache configuration file to reflect the version of Passenger you installed, the IP address of the server, the paths to the TLS certificates (if any), and other settings as needed.
 
 Under <tt>config/httpd/</tt> are Apache configuration files for production, staging and qa servers. The appropriate one is deployed into <tt>/etc/httpd/conf.d/rails_acdata.conf</tt>.
 
