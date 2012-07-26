@@ -100,6 +100,15 @@ Take note of these paths as you will need to put them in a configuration file la
 
 ## Database Setup
 
+Configure PostgreSQL to allow local connections via password.
+
+Edit <tt>/var/lib/pgsql/data/pg_hba.conf</tt> changing the local authentication from "trust" to "password" as below:
+
+<pre>
+# "local" is for Unix domain socket connections only
+local   all         all                               password
+</pre>
+
 Start the database and ensure it starts automatically on server (re)start.
 
 <pre>
