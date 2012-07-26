@@ -13,7 +13,7 @@ This guide assumes you are using a functionally similar setup.
 You have installed:
 
 * RHEL5/CentOS 5 or later with the standard "Server" packages.
-* the [EPEL|http://fedoraproject.org/wiki/EPEL] yum repository.
+* the [EPEL](http://fedoraproject.org/wiki/EPEL) yum repository.
 * Postfix (or equivalent MTA), or else have an SMTP server that will accept connections from this server.
 
 Disable selinux, unless you are willing to add all the policy allow rules for the application. The list of rules is not covered here. Use a tool like [audit2allow](http://wiki.centos.org/HowTos/SELinux) to obtain this once you have set up the application.
@@ -45,7 +45,7 @@ Initialise the PostgreSQL server if it hasn't been done previously, i.e.
 root@host $ service postgresql initdb
 </code>
 
-While not necessary, we highly recommend you install the [Ruby Version Manager|https://rvm.io/] (rvm). It enables you to install specific versions of Ruby and Rubygems without affecting the system version of Ruby.
+While not necessary, we highly recommend you install the [Ruby Version Manager](https://rvm.io/) (rvm). It enables you to install specific versions of Ruby and Rubygems without affecting the system version of Ruby.
 
 *As the user you created* (e.g. acdata, not root), install rvm:
 
