@@ -62,13 +62,11 @@ timeout: 5000
 
 ### Apache Configuration File
 
-## Apache Web Server Configuration
-
 You will need to alter the Apache configuration file to reflect the version of Passenger you installed, your IP, the paths to your TLS certificates (if any), and other settings as needed.
 
-In <tt>config/httpd/</tt> are Apache configuration files for production, staging and qa servers. The appropriate one is deployed into <tt>/etc/httpd/conf.d/rails_acdata.conf</tt>.
+Under <tt>config/httpd/</tt> are Apache configuration files for production, staging and qa servers. The appropriate one is deployed into <tt>/etc/httpd/conf.d/rails_acdata.conf</tt>.
 
-Of all the configuration, only the following is absolutely essential
+Of all the configuration, only the following is absolutely essential:
 
 <code>
 LoadModule passenger_module /home/intersect/.rvm/gems/ruby-1.9.3-p194@acdata/gems/passenger-3.0.11/ext/apache2/mod_passenger.so
