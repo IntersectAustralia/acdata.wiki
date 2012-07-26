@@ -175,6 +175,12 @@ config.mailer_sender = "changeme@HOSTNAME"
 
 ### Deployment Configuration
 
+Edit <tt>config/deploy.rb</tt> to set the URL of your fork of the acdata repository:
+
+<pre>
+set :repository, 'https://github.com/[YOUR GITHUB ACCOUNT]/acdata.git'
+</pre>
+
 Edit <tt>config/deploy/production.rb</tt> to set the user, base deployment directory, base data directory, and the hostnames of web server, application server (which would be the same as the web server), and the database server (which is often the same as the web server).
 
 <pre>
