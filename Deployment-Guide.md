@@ -125,18 +125,20 @@ Unless you are installing this on the exact same host, you will need to change s
 
 ## Prepare a Development Environment to Deploy From
 
-You will need a Unix-like environment to clone your fork of this application to. Follow the [Developer Guide](Developers-guide) to prepare your environment. Make sure that you clone your fork
+You will need a Unix-like (e.g. Linux or Mac OS X) environment to clone your fork of this application to. Follow the [Developer Guide](Developers-guide) to prepare your environment. Make sure that you clone **your fork**.
 
 ## Edit Configuration
 
-* Rails application configuration
-* devise
-* capistrano
-* Apache
-* Database
-* Hostname
-* email addresses
-* LDAP
+You will need to edit a number of files before you can deploy. You will then need to commit those changes and push them to your fork of the repository.
+
+You will be editing
+
+* Rails application configuration - data paths and email addresses
+* User management emails (Devise)
+* Deployment configuration (Capistrano)
+* Apache configuration
+* Database configuration
+* LDAP configuration
 * NMR
 * MemRE
 * Aperio
@@ -159,6 +161,14 @@ Edit <tt>config/acdata_config.yml</tt> and set the following:
 
 Take note of the last four settings as you will need to create these directories on your destination server.
 
+Edit <tt>config/environments/production.rb</tt> to set the base URL used in links in email sent:
+
+<pre>
+config.action_mailer.default_url_options = { :host => 'HOSTNAME' }
+</pre>
+
+If you're using development, staging and qa environments, then you can edit those files as well.
+
 ### User Management System Emails
 
 In <tt>config/initializers/devise.rb</tt> edit the line for the sender email address:
@@ -166,6 +176,25 @@ In <tt>config/initializers/devise.rb</tt> edit the line for the sender email add
 <code>
 config.mailer_sender = "changeme@HOSTNAME"
 </code>
+
+### Deployment Configuration
+
+Edit <tt>config/deploy/production.rb</tt> to set the user, base deployment directory, base data directory, and the hostnames of web server, application server (which would be the same as the web server), and the database server (which is often the same as the web server).
+
+<pre>
+set(:user) { 'acdata' }
+set :deploy_base, '/home/acdata'
+set :data_dir, '/home/acdata/data'
+set(:deploy_to) { "#{deploy_base}/acdata-web" }
+# Your HTTP server, Apache/etc
+role :web, 'www.researchdata.unsw.edu.au'
+# This may be the same as your Web server
+role :app, 'www.researchdata.unsw.edu.au'
+# This is where Rails migrations will run
+role :db,  'www.researchdata.unsw.edu.au', :primary => true
+</pre>
+
+Also edit <tt>config/deploy/staging.rb</tt> and <tt>config/deploy/staging.rb</tt> if you wish to deploy to multiple environments (see [Capistrano Multistage Extension](https://github.com/capistrano/capistrano/wiki/2.x-Multistage-Extension) for more details).
 
 ### Database Configuration File
 
@@ -214,13 +243,15 @@ $ cap production deploy:update
 
 Ensure that the Apache user can read the web application files. Assuming the user you created has their own group, and the group has read permission to the web application files (e.g. /home/acdata/acdata-web), then you could add the Apache user to the group.
 
-Subsequent deployments will generally only need 
+Subsequent deployments will generally only need:
 
 <pre>
 $ cap production deploy:update
 </pre>
 
 ## Post Installation
+
+You will have a bare deployment configuration file called <tt>acdata_deploy_confi</tt> deployed into the <tt>deploy_config_root</tt> directory you configured in the <tt>config/acdata_config.yml</tt> file (e.g. into /home/acdata/data).
 
 Check that you can successfully visit the site at the hostname or IP you configured.
 
