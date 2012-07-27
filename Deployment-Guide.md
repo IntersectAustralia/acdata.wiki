@@ -49,6 +49,8 @@ curl curl-devel openssl openssl-devel tzdata libxml2 libxml2-devel libxslt libxs
 
 Note: We ideally want PostgreSQL >= 8.4. On earlier versions of CentOS you need to specify postgresql84 (obtained from the EPEL library). On later versions of RHEL/CentOS the standard postgresql RPMs are version 8.4 or later. Adjust the above list of packages as needed.
 
+**If your system doesn't have a cron daemon installed** by default, you'll need one. Try <tt>vixie-cron</tt> for CentOS 5 or less, and <tt>cronie</tt> for CentOS 6 or greater.
+
 Initialise the PostgreSQL server if it hasn't been done previously, i.e.
 
 <code>
