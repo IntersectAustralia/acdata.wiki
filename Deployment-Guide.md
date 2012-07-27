@@ -28,6 +28,16 @@ Create a user for the application to run as, e.g.
 
 <code>root@host $ useradd acdata</code>
 
+You will need to give this user [sudo](http://wiki.centos.org/TipsAndTricks/BecomingRoot) access to cp, mkdir, chown, chmod and /sbin/service. E.g. use visudo to add the following to the sudoers file:
+
+<pre>
+acdata  ALL = /bin/mkdir, /bin/cp, /bin/chmod, /bin/chown, /bin/mkdir, /sbin/service
+</pre>
+
+(You'll obviously need to set a password for the acdata user).
+
+Also enable yourself to ssh into the server as this user by adding your public key to this user's <tt>.ssh/authorized_keys</tt> file.
+
 Install the following RPMs:
 
 <pre>
