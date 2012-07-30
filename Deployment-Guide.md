@@ -356,13 +356,22 @@ $ cap production deploy:update
 
 ## Post Installation
 
-You will have a bare deployment configuration file called <tt>acdata_deploy_confi</tt> deployed into the <tt>deploy_config_root</tt> directory you configured in the <tt>config/acdata_config.yml</tt> file (e.g. into /home/acdata/data).
+You will have a bare deployment configuration file called <tt>acdata_deploy_config.yml</tt> deployed into the <tt>deploy_config_root</tt> directory you configured in the <tt>config/acdata_config.yml</tt> file (e.g. into /home/acdata/data).
+
+You need to configure this with the URLs, UIDs, passwords etc. for integration with the following systems:
 
 * NMR
 * MemRE
 * Aperio
 
+Fill in the (currently empty) values for **each** of the attributes.
+
+With the installation and configuration complete, you can start the web server:
+
+<pre>
+root@host $ service httpd start
+</pre>
+
 Check that you can successfully visit the site at the hostname or IP you configured.
 
 If you have problems you can check both the Apache logs and also web application logs in the logs directory under the acdata directory (e.g. under /home/acdata/acdata-web/shared/log).
-
