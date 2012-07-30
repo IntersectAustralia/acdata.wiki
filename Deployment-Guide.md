@@ -334,6 +334,13 @@ First time, from your development environment:
 <pre>
 $ cap production deploy:setup
 $ cap production deploy:update
+</pre>
+
+The deploy:update task will prompt you for the database user password. This is the password you assigned to the acdata database role in the **Database Setup** section previously.
+
+Then execute the following to create the database and populate it.
+
+<pre>
 $ cap production deploy:db_create
 $ cap production deploy:schema_load
 $ cap production deploy:seed
