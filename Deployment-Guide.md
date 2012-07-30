@@ -41,7 +41,7 @@ Also enable yourself to ssh into the server as this user by adding your public k
 Install the following RPMs:
 
 <pre>
-yum install gcc gcc-c++ patch readline readline-devel zlib zlib-devel libyaml-devel libffi-devel \
+yum install gcc gcc-c++ patch readline readline-devel zlib zlib-devel libyaml-devel libffi-devel gd\
 openssl openssl-devel make bzip2 autoconf automake libtool bison httpd httpd-devel apr-devel apr-util-devel \
 mod_ssl mod_xsendfile ntp postgresql84 postgresql84-libs postgresql84-server postgresql84-devel \ 
 curl curl-devel openssl openssl-devel tzdata libxml2 libxml2-devel libxslt libxslt-devel sqlite-devel git
@@ -114,11 +114,13 @@ Take note of these paths as you will need to put them in a configuration file la
 
 Configure PostgreSQL to allow local connections via password.
 
-Edit <tt>/var/lib/pgsql/data/pg_hba.conf</tt> changing the local authentication from "trust" to "password" as below:
+Edit <tt>/var/lib/pgsql/data/pg_hba.conf</tt> changing the local and host authentication from "trust" to "password" as below:
 
 <pre>
 # "local" is for Unix domain socket connections only
 local   all         all                               password
+# IPv4 local connections:
+host    all         all         127.0.0.1/32          password
 </pre>
 
 Start the database and ensure it starts automatically on server (re)start.
@@ -162,6 +164,7 @@ You will be editing
 * Database configuration
 * Apache configuration
 * Authentication System Configuration (LDAP)
+* Initial users
 
 ### Application Configuration Files
 
@@ -269,6 +272,10 @@ Authentication is via LDAP. The UNSW instance of ACData uses the UNSW ActiveDire
 
 If you are using another directory for authentication then change the configuration in <tt>config/ldap.yml</tt> appropriately.
 
+### Initial Users
+
+In <tt>config/initial_users.yml</tt> is a list of users (which should be present in the UNSW ActiveDirectory system) which will be added to the ACData application as pre-approved (i.e. ready to login) users. Edit this file to add/remove the users you want. The password field is irrelevant to the production system and is ignored.
+
 ## Commit Your Changes to Your Repository
 
 On your local machine review the files you've changed:
@@ -327,6 +334,9 @@ First time, from your development environment:
 <pre>
 $ cap production deploy:setup
 $ cap production deploy:update
+$ cap production deploy:db_create
+$ cap production deploy:schema_load
+$ cap production deploy:seed
 </pre>
 
 Ensure that the Apache user can read the web application files. Assuming the user you created has their own group, and the group has read permission to the web application files (e.g. /home/acdata/acdata-web), then you could add the Apache user to the group.
