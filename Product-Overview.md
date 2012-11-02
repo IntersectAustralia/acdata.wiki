@@ -17,4 +17,12 @@ Other known duplicated requirements between the systems:
 * Large file handling and transfer
 
 ## Reuse Potential
-TODO
+
+ACData is designed to consolidate and extract metadata from a large range of instruments. Its reusable features include:
+
+* Allows adding new instruments and associated file types with custom parser scripts
+* Allows a range of ANDS handles to be specified, which ACData will use to assign unique identifiers to various records.
+* Supports publishing activity/service/collection metadata to Research Data Australia.
+* Supports exporting metadata to MemRE and ELN.
+* Supports syncing data from an Aperio server and an NMR FTP server.
+* Supports JCAMP-DX visualisation for datasets.
