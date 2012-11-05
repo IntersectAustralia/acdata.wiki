@@ -2,6 +2,7 @@ The ACData application is a Ruby on Rails application built by [Intersect Austra
 
 Please feel free to browse any of the following documentation
 ### For everyone:
+* [User Manual](https://researchdata.unsw.edu.au/help)
 * [[Product Overview]]
 * Cucumber Features - these are our automated acceptance tests, and they express (in plain English) the requirements of the system. This is a great place to start if you want to get an understanding of what the system does. There's a number of different ways to access them:
   * [Browse on Github](https://github.com/IntersectAustralia/acdata/tree/master/features)
