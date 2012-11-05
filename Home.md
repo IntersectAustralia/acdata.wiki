@@ -14,6 +14,7 @@ Please feel free to browse any of the following documentation
 
 ###  For developers:
 * [[Developers Guide]] - useful information for future developers of the application
+  * [[Development Environment Setup]] - instructions for setting up a local dev environment
 * [[Domain Model]] - overview of the domain concepts in the system
 * RSpec tests - the RSpec examples express the detailed requirements so are a good place to start getting an understanding of what the system does. There's a number of different ways to access them:
   * [Browse on Github](https://github.com/IntersectAustralia/acdata/tree/master/rspec)
