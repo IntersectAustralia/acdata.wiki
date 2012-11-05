@@ -1,14 +1,13 @@
-# OpenLDAP Installation
+ACData uses LDAP for authentication. For local development, you need an instance of OpenLDAP running on your computer so that ACData can use it for authentication.
 
-
-### CentOS/RedHat Distributions
+## CentOS/RedHat Distributions
 
 ```
 $ sudo yum install openldap-servers openldap-clients
 ```
 Then follow the editing instructions
 
-### Ubuntu/Debian Distributions and Mac OS X
+## Ubuntu/Debian Distributions and Mac OS X
 
 Make sure you have the bdb (Berkeley DB Util and DB Dev - user Synaptic Package Manager to find them or for Mac see below) development package installed. (libdb-dev, db*-util)
 
@@ -23,7 +22,7 @@ $ make
 $ sudo make install
 ```
 
-### Configuration Files
+## Configuration Files
 
 ```
 $ slappasswd
@@ -44,7 +43,7 @@ change the rootpw to be the encrypted string generated above
 
 Copy the file /etc/openldap/DB_CONFIG.example and put it into /var/lib/ldap as DB_CONFIG.
 
-### Start the ldap server
+## Start the ldap server
 
 Redhat based Linux:
 
@@ -66,7 +65,7 @@ Ubuntu and Mac OS X
 sudo /usr/local/libexec/slapd
 ```
 
-### Testing
+## Testing
 
 Using `rake db:populate` will build a up the necessary directory structure in your local LDAP instance for development.
 
@@ -74,7 +73,7 @@ Then you can do a test query:
 
 `ldapsearch \-D 'cn=admin,dc=localhost' \-W \-x \-b 'o=test,dc=localhost'`
 
-### Installing Berkeley DB on Mac
+## Installing Berkeley DB on Mac
 
 Download from [[http://download.oracle.com/berkeley-db/db-4.8.30.tar.gz]] and unpack, then run the following commands:
 
