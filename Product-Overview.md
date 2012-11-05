@@ -1,4 +1,4 @@
-## Overview
+## Background
 
 This project was formed from three EOIs submitted to ANDS from UNSW. These were:
 
@@ -16,13 +16,28 @@ Other known duplicated requirements between the systems:
 * Automated extraction of metadata from instrument file formats
 * Large file handling and transfer
 
+## Key Features
+SQ to fill in, e.g.
+* Organisation of datasets by project, experiment, sample
+* Automatic extraction of metadata from ...
+* Sharing of data among collaborators and research groups ...
+* Integration with ... to do ...?
+* Exporting collections to Research Data Australia* ...
+
+
 ## Reuse Potential
+ACData has excellent potential for reuse. It is designed to be able to manage data from any arbitrary instruments. Its key features of data management, metadata extraction, sharing and visualisation will be useful across a range of disciplines. It provides a very advanced set of features for managing data and metadata with 'value added' features such as visualisations for known instrument types. It has a robust and flexible model for sharing data with collaborators and within research groups.
 
-ACData is designed to consolidate and extract metadata from a large range of instruments. Its reusable features include:
+We welcome any enquiries about potential reuse and customisation of ACData.
 
-* Allows adding new instruments and associated file types with custom parser scripts
+For potential reusers, the most likely point of customisation is in adding new instruments and file types. ACData has been designed to make this as easy as possible. By updating a database table and (optionally) writing a custom parser script, any kind of instrument can be added to ACData. Refer to [[Adding New Instrument File Types]] for technical details of how to add instruments and file types.
+
+Other features supporting reuse:
 * Allows a range of ANDS handles to be specified, which ACData will use to assign unique identifiers to various records.
 * Supports publishing activity/service/collection metadata to Research Data Australia.
-* Supports exporting metadata to MemRE and ELN.
-* Supports syncing data from an Aperio server and an NMR FTP server.
-* Supports JCAMP-DX visualisation for datasets.
+* Supports JCAMP-DX visualisation for datasets (a common data format).
+* Uses LDAP for authentication.
+
+Other features that can be customised or turned off by potential reusers:
+* Exporting metadata to MemRE and ELN.
+* Syncing data from an Aperio server and an NMR FTP server.
