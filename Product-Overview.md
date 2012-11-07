@@ -12,18 +12,18 @@ Users of both MemRE and the ELN make use of some Analytical Centre instruments a
 
 Other known duplicated requirements between the systems:
 
-* Exporting collection/party/service metadata to the ANDS ARDC and performing any related national infrastructure tasks (e.g. retrieving researcher identity metadata from Trove?)
+* Exporting collection/party/service metadata to the ANDS ARDC and performing any related national infrastructure tasks (e.g. retrieving researcher identity metadata from Trove)
 * Automated extraction of metadata from instrument file formats
 * Large file handling and transfer
 
 ## Key Features
-SQ to fill in, e.g.
-* Organisation of datasets by project, experiment, sample
-* Automatic extraction of metadata from ...
-* Sharing of data among collaborators and research groups ...
-* Integration with ... to do ...?
-* Exporting collections to Research Data Australia* ...
 
+* Organisation of datasets by projects, experiments and samples.
+* Automatic extraction of metadata from files exported by various instruments, such as Potentiostat, NMR and RamanStation. Displays appropriate visualisation for datasets.
+* Sharing of data among collaborators and research groups by giving project access to other users on the ACData system.
+* Integration with an Aperio server to sync slide scan datasets to ACData.
+* Exporting collections to Research Data Australia.
+* Exporting datasets to Electronic Lab Notebook and MemRE.
 
 ## Reuse Potential
 ACData has excellent potential for reuse. It is designed to be able to manage data from any arbitrary instruments. Its key features of data management, metadata extraction, sharing and visualisation will be useful across a range of disciplines. It provides a very advanced set of features for managing data and metadata with 'value added' features such as visualisations for known instrument types. It has a robust and flexible model for sharing data with collaborators and within research groups.
