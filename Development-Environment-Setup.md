@@ -66,10 +66,12 @@ Shall the new role be allowed to create more new roles? (y/n) n
 createdb acdata-dev
 createdb acdata-test
 ```
+Before continuing, check that the file /data/acdata_deploy_config.yml exists. If it doesn't, sudo create it and copy the contents of acdata/acdata_deploy_condig_template.yml into it.
+
 Create database schema, run seed and populate scripts (creates test data in local dev environment)
 ```
-rake db:setup
-rake db:seed db:populate
+rvmsudo rake db:setup
+rvmsudo rake db:seed db:populate
 ```
 
 Update the deploy config.
