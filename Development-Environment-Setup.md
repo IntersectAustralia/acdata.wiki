@@ -106,3 +106,4 @@ Start up a local server, then have a look around at http://localhost:3000
 ```
 rails s
 ```
+you can log in with your email address and Pass.123 (assuming your email is one of georgina, sq, diego, raul)
