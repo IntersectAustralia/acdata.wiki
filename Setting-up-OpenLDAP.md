@@ -10,6 +10,7 @@ Then follow the editing instructions
 ## Ubuntu/Debian Distributions and Mac OS X
 
 Make sure you have the bdb (Berkeley DB Util and DB Dev - user Synaptic Package Manager to find them or for Mac see below) development package installed. (libdb-dev, db*-util)
+If you need to install them, here's some handy instructions: http://www.linuxfromscratch.org/blfs/view/svn/server/db.html
 
 Download the latest [OpenLDAP release](http://www.openldap.org/software/download/)
 
