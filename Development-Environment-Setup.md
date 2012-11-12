@@ -47,7 +47,8 @@ Clone your fork of the repository
 ```
 (make sure you have git installed)
 git clone git@github.com:IntersectAustralia/acdata.git
-cd acdata# accept .rvmrc
+cd acdata
+(and accept .rvmrc)
 ```
 Install required gems
 ```
