@@ -11,7 +11,7 @@ Then follow the editing instructions
 Make sure you have the bdb (Berkeley DB Util and DB Dev - user Synaptic Package Manager to find them or for Mac see below) development package installed. (libdb-dev, db*-util)
 If you need to install them, here's some handy instructions: http://www.linuxfromscratch.org/blfs/view/svn/server/db.html
 
-The LDAP server needs to be bootstrapped with a minimal amount of information, namely an organisation which acts as a root node for the database and an admin. Ubuntu now includes scripts to configure the admin password when slapd is installed through apt-get. The organisation domain component is obtained from the `/etc/hosts` file. Open this file up in a text editor and change the initial lines so it looks like the following (you can change it back immediately after installing slapd):
+The LDAP server needs to be bootstrapped with a minimal amount of information, namely an organisation which acts as a root node for the database and an admin. Ubuntu now includes scripts to configure the admin password when slapd is installed through apt-get. The organisation domain component is obtained from the `/etc/hosts` file. Open this file up in a text editor and change the initial lines so they look like the following (you can change it back immediately after installing slapd):
 
 ```
 127.0.0.1	localhost
