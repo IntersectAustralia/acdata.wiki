@@ -7,7 +7,28 @@ $ sudo yum install openldap-servers openldap-clients
 ```
 Then follow the editing instructions
 
-## Ubuntu/Debian Distributions and Mac OS X
+## Ubuntu Easy Way
+Make sure you have the bdb (Berkeley DB Util and DB Dev - user Synaptic Package Manager to find them or for Mac see below) development package installed. (libdb-dev, db*-util)
+If you need to install them, here's some handy instructions: http://www.linuxfromscratch.org/blfs/view/svn/server/db.html
+
+The LDAP server needs to be bootstrapped with a minimal amount of information, namely an organisation which acts as a root node for the database and an admin. Ubuntu now includes scripts to configure the admin password when slapd is installed through apt-get. The organisation domain component is obtained from the `/etc/hosts` file. Open this file up in a text editor and change the initial lines so it looks like the following (you can change it back immediately after installing slapd):
+
+```
+127.0.0.1	localhost
+127.0.1.1	ubuntu.localhost	ubuntu
+```
+
+Then run:
+
+```
+$ sudo apt-get install slapd
+```
+
+When prompted for a password, enter `Pass.123`
+
+That's it!
+
+## Ubuntu/Debian Distributions Manual Method and Mac OS X
 
 Make sure you have the bdb (Berkeley DB Util and DB Dev - user Synaptic Package Manager to find them or for Mac see below) development package installed. (libdb-dev, db*-util)
 If you need to install them, here's some handy instructions: http://www.linuxfromscratch.org/blfs/view/svn/server/db.html
