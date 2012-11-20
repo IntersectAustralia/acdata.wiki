@@ -9,7 +9,6 @@ Then follow the editing instructions
 
 ## Ubuntu 8 onwards (the cn=config Easy Way!)
 Make sure you have the bdb (Berkeley DB Util and DB Dev - user Synaptic Package Manager to find them or for Mac see below) development package installed. (libdb-dev, db*-util)
-If you need to install them, here's some handy instructions: http://www.linuxfromscratch.org/blfs/view/svn/server/db.html
 
 The LDAP server needs to be bootstrapped with a minimal amount of information, namely an organisation which acts as a root node for the database and an admin. Ubuntu now includes scripts to configure the admin password when slapd is installed through apt-get. The organisation domain component is obtained from the `/etc/hosts` file. Open this file up in a text editor and change the initial lines so they look like the following (you can change it back immediately after installing slapd):
 
@@ -21,12 +20,14 @@ The LDAP server needs to be bootstrapped with a minimal amount of information, n
 Then run:
 
 ```
-$ sudo apt-get install slapd ladp-utils
+$ sudo apt-get install slapd ldap-utils
 ```
 
 When prompted for a password, enter `Pass.123`
 
-That's it! If you're still unable to pass through db:setup, type the following command to enter new server configuration details:
+That's it! 
+
+If you're still unable to pass through db:setup, type the following command to enter new server configuration details:
 ```
 sudo dpkg-reconfigure slapd
 ```
