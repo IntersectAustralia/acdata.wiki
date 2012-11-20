@@ -60,9 +60,7 @@ sudo su - postgres
 createuser -P acdata
 $ => Enter password for new role: acdata
 $ => Enter it again: acdata
-Shall the new role be a superuser? (y/n) n
-Shall the new role be allowed to create databases? (y/n) y
-Shall the new role be allowed to create more new roles? (y/n) n
+Shall the new role be a superuser? (y/n) y
 
 createdb acdata-dev
 createdb acdata-test
