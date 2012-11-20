@@ -7,7 +7,7 @@ $ sudo yum install openldap-servers openldap-clients
 ```
 Then follow the editing instructions
 
-## Ubuntu Easy Way
+## Ubuntu 8 onwards (the cn=config Easy Way!)
 Make sure you have the bdb (Berkeley DB Util and DB Dev - user Synaptic Package Manager to find them or for Mac see below) development package installed. (libdb-dev, db*-util)
 If you need to install them, here's some handy instructions: http://www.linuxfromscratch.org/blfs/view/svn/server/db.html
 
