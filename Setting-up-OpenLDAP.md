@@ -21,12 +21,30 @@ The LDAP server needs to be bootstrapped with a minimal amount of information, n
 Then run:
 
 ```
-$ sudo apt-get install slapd
+$ sudo apt-get install slapd ladp-utils
 ```
 
 When prompted for a password, enter `Pass.123`
 
-That's it!
+That's it! If you're still unable to pass through db:setup, type the following command to enter new server configuration details:
+```
+sudo dpkg-reconfigure slapd
+```
+Then reset the values at each prompt to reflect the following:
+```
+omit server config? NO
+domain => localhost
+organization => unsw
+administrator password: Pass.123
+administrator password: Pass.123
+backend => BDB
+remove database on purge ? YES
+move old database? YES
+allow LPADv2? NO
+```
+And try db:setup again
+
+ 
 
 ## Ubuntu/Debian Distributions Manual Method and Mac OS X
 
