@@ -69,8 +69,8 @@ Before continuing, check that the file /data/acdata_deploy_config.yml exists. If
 
 Create database schema, run seed and populate scripts (creates test data in local dev environment)
 ```
-rvmsudo rake db:setup
-rvmsudo rake db:seed db:populate
+bundle exec rake db:setup
+bundle exec rake db:seed db:populate
 ```
 
 Update the deploy config.
