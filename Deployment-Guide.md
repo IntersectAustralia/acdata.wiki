@@ -70,7 +70,7 @@ Install Ruby. The web application was built against 1.9.3-p194. While it will pr
 
 <pre>
 acdata@host $ rvm install ruby-1.9.3-p194
-acdata@host $ rvm use ruby-1.9.2-p194
+acdata@host $ rvm use ruby-1.9.3-p194
 </pre>
 
 Create a gemset, and then install bundler and passenger
