@@ -111,18 +111,6 @@ acdata@host $ mkdir -p data/projects data/rda data/memre
 Take note of these paths as you will need to put them in a configuration file later.
 
 ## Database Setup
-
-Configure PostgreSQL to allow local connections via password.
-
-Edit <tt>/var/lib/pgsql/data/pg_hba.conf</tt> changing the local and host authentication from "trust" (or "ident") to "password" as below:
-
-<pre>
-# "local" is for Unix domain socket connections only
-local   all         all                               password
-# IPv4 local connections:
-host    all         all         127.0.0.1/32          password
-</pre>
-
 Start the database and ensure it starts automatically on server (re)start.
 
 <pre>
@@ -141,6 +129,23 @@ Shall the new role be a superuser? (y/n) n
 Shall the new role be allowed to create databases? (y/n) y
 Shall the new role be allowed to create more new roles? (y/n) n
 </pre>
+
+Configure PostgreSQL to allow local connections via password.
+
+Edit <tt>/var/lib/pgsql/data/pg_hba.conf</tt> changing the local and host authentication from "trust" (or "ident") to "password" as below:
+
+<pre>
+# "local" is for Unix domain socket connections only
+local   all         all                               password
+# IPv4 local connections:
+host    all         all         127.0.0.1/32          password
+</pre>
+
+Then restart PostgreSQL
+<pre>
+root@host $ service postgresql restart
+</pre>
+
 
 # Codebase Preparation
 
