@@ -149,9 +149,9 @@ root@host $ service postgresql restart
 
 ## Get latest code version from github
 <pre>
-[acdata@localhost ~]$ cd
-[acdata@localhost ~]$ cd code_base
-[acdata@localhost code_base]$ wget https://github.com/IntersectAustralia/acdata/archive/master.zip
+acdata@host $ cd
+acdata@host $ cd code_base
+acdata@host code_base $ wget https://github.com/IntersectAustralia/acdata/archive/master.zip
 </pre>
 
 ## Edit Configuration
