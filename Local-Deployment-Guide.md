@@ -147,17 +147,16 @@ root@host $ service postgresql restart
 
 # Codebase Preparation
 
-## Fork the Repository
-
-Unless you are installing this on the exact same host, you will need to change some of the configuration. Create a [fork](https://help.github.com/articles/fork-a-repo) of this repository that you can make and commit your changes in.
-
-## Prepare a Development Environment to Deploy From
-
-You will need a Unix-like (e.g. Linux or Mac OS X) environment to clone your fork of this application to. Follow the [Developer Guide](Developers-guide) to prepare your environment. Make sure that you clone **your fork**.
+## Get latest code version from github
+<pre>
+[acdata@localhost ~]$ cd
+[acdata@localhost ~]$ cd code_base
+[acdata@localhost code_base]$ wget https://github.com/IntersectAustralia/acdata/archive/master.zip
+</pre>
 
 ## Edit Configuration
 
-You will need to edit a number of files before you can deploy. You will then need to commit those changes and push them to your fork of the repository.
+You will need to edit a number of files before you can deploy. 
 
 You will be editing
 
