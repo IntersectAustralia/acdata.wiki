@@ -151,9 +151,11 @@ root@host $ service postgresql restart
 <pre>
 acdata@host $ cd
 acdata@host $ cd code_base
-acdata@host code_base $ wget https://github.com/IntersectAustralia/acdata/archive/master.zip
+acdata@host code_base $ wget https://github.com/IntersectAustralia/acdata/archive/master.zip -O master.zip
+acdata@host code_base $ unzip master.zip
 </pre>
 
+Copy of the code is now in : code_base/acdata_master
 ## Edit Configuration
 
 You will need to edit a number of files before you can deploy. 
