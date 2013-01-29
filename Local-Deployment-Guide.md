@@ -103,7 +103,7 @@ You need a directory for project data, rda (RIF-CS) records, and MemRE exports. 
 <pre>
 acdata@host $ pwd
 /home/acdata
-acdata@host $ mkdir -p data/projects data/rda data/memre
+acdata@host $ mkdir -p data/projects data/rda data/memre code_base
 </pre>
 
 Take note of these paths as you will need to put them in a configuration file later.
