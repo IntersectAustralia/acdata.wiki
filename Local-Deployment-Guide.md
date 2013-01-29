@@ -1,6 +1,6 @@
 This application has been successfully deployed using the following environment:
 
-* RedHat Enterprise Linux 5.2 (CentOS 5.x was used for development and QA environments)
+* RedHat Enterprise Linux 5.2 (CentOS 6.x was used for development and QA environments)
 * PostgreSQL 8.4
 * Apache 2.2.x
 
@@ -12,7 +12,7 @@ This guide assumes you are using a functionally similar setup.
 
 You have installed:
 
-* RHEL5/CentOS 5 or later with the standard "Server" packages.
+* RHEL5/CentOS 6 or later with the standard "Server" packages.
 * the [EPEL](http://fedoraproject.org/wiki/EPEL) yum repository.
 * Postfix (or equivalent MTA), or else have an SMTP server that will accept connections from this server.
 
@@ -43,13 +43,11 @@ Install the following RPMs:
 <pre>
 yum install gcc gcc-c++ patch readline readline-devel zlib zlib-devel libyaml-devel libffi-devel gd\
 openssl openssl-devel make bzip2 autoconf automake libtool bison httpd httpd-devel apr-devel apr-util-devel \
-mod_ssl mod_xsendfile ntp postgresql84 postgresql84-libs postgresql84-server postgresql84-devel \ 
+mod_ssl mod_xsendfile ntp postgresql postgresql-libs postgresql-server postgresql-devel \ 
 curl curl-devel openssl openssl-devel tzdata libxml2 libxml2-devel libxslt libxslt-devel sqlite-devel git
 </pre>
 
-Note: We ideally want PostgreSQL >= 8.4. On earlier versions of CentOS you need to specify postgresql84 (obtained from the EPEL library). On later versions of RHEL/CentOS the standard postgresql RPMs are version 8.4 or later. Adjust the above list of packages as needed.
-
-**If your system doesn't have a cron daemon installed** by default, you'll need one. Try <tt>vixie-cron</tt> for CentOS 5 or less, and <tt>cronie</tt> for CentOS 6 or greater.
+**If your system doesn't have a cron daemon installed** by default, you'll need one. Try <tt>cronie</tt> for CentOS 6 or greater.
 
 Initialise the PostgreSQL server if it hasn't been done previously, i.e.
 
