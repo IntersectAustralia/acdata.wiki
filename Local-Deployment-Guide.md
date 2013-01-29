@@ -76,6 +76,7 @@ Create a gemset, and then install bundler and passenger
 <pre>
 acdata@host $ rvm use @acdata --create
 acdata@host $ gem install bundler -v 1.0.20
+acdata@host $ gem install capistrano
 acdata@host $ gem install passenger
 acdata@host $ passenger-install-apache2-module
 </pre>
