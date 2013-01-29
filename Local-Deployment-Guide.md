@@ -103,7 +103,7 @@ You need a directory for project data, rda (RIF-CS) records, and MemRE exports. 
 <pre>
 acdata@host $ pwd
 /home/acdata
-acdata@host $ mkdir -p data/projects data/rda data/memre code_base
+acdata@host $ mkdir -p data/projects data/rda data/memre code_base tmp
 </pre>
 
 Take note of these paths as you will need to put them in a configuration file later.
@@ -206,32 +206,28 @@ config.mailer_sender = "changeme@HOSTNAME"
 
 ### Deployment Configuration
 
-Edit <tt>config/deploy.rb</tt> to set the URL of your fork of the acdata repository:
-
-<pre>
-set :repository, 'https://github.com/[YOUR GITHUB ACCOUNT]/acdata.git'
-</pre>
-
-Edit <tt>config/deploy/production.rb</tt> to set the user, base deployment directory, base data directory, and the hostnames of web server, application server (which would be the same as the web server), and the database server (which is often the same as the web server).
+Edit <tt>config/deploy/production_local.rb</tt> to set the user, base deployment directory, base data directory, code base directory. You may need to change:
 
 <pre>
 set(:user) { 'acdata' }
 set :deploy_base, '/home/acdata'
 set :data_dir, '/home/acdata/data'
 set(:deploy_to) { "#{deploy_base}/acdata-web" }
-# Your HTTP server, Apache/etc
-role :web, 'www.researchdata.unsw.edu.au'
-# This may be the same as your Web server
-role :app, 'www.researchdata.unsw.edu.au'
-# This is where Rails migrations will run
-role :db,  'www.researchdata.unsw.edu.au', :primary => true
+set :deploy_via, :copy
+set :scm, :none
+set :repository, "/home/acdata/code_base/acdata-master/"
+set :use_sudo, true
+set :copy_dir, "/home/#{user}/tmp/"
+set :remote_copy_dir, "/tmp"
 </pre>
 
-Also edit <tt>config/deploy/staging.rb</tt> and <tt>config/deploy/staging.rb</tt> if you wish to deploy to multiple environments (see [Capistrano Multistage Extension](https://github.com/capistrano/capistrano/wiki/2.x-Multistage-Extension) for more details).
+* <tt>user</tt> is your unix user name
+* <tt>deploy_base</tt>, <tt>data_dir</tt> are the full paths of the directories you created in the _Create Required Directories_ step earlier
+* <tt>repository</tt> is full path to the directory where you downloaded code
 
 ### Database Configuration File
 
-In <tt>config/database.yml</tt> edit the database configuration. Set the password for the *non-production* sections and if needed change the username, host or other settings:
+In <tt>config/database.yml</tt> edit the database configuration. Set the password for the *production* sections and if needed change the username, host or other settings:
 
 <pre>
 production:
