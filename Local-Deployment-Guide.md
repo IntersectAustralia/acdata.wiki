@@ -281,64 +281,14 @@ If you are using another directory for authentication then change the configurat
 
 In <tt>config/initial_users.yml</tt> is a list of users (which should be present in the UNSW ActiveDirectory system) which will be added to the ACData application as pre-approved (i.e. ready to login) users. Edit this file to add/remove the users you want. The password field is irrelevant to the production system and is ignored.
 
-## Commit Your Changes to Your Repository
-
-On your local machine review the files you've changed:
-
-<pre>
-user@local $ git status
-# On branch master
-# Changed but not updated:
-#   (use "git add <file>..." to update what will be committed)
-#   (use "git checkout -- <file>..." to discard changes in working directory)
-#
-#	modified:   config/acdata_config.yml
-#	modified:   config/environments/production.rb
-#	modified:   config/httpd/production_rails_acdata.conf
-#	modified:   config/initializers/devise.rb
-#
-no changes added to commit (use "git add" and/or "git commit -a")
-</pre>
-
-<pre>
-user@local $ git add .
-user@local $ git status
-# On branch master
-# Changes to be committed:
-#   (use "git reset HEAD <file>..." to unstage)
-#
-#	modified:   config/acdata_config.yml
-#	modified:   config/environments/production.rb
-#	modified:   config/httpd/production_rails_acdata.conf
-#	modified:   config/initializers/devise.rb
-#
-</pre>
-
-<pre>
-user@local $ git commit -m "Configuration changes for new deployment" .
-[master 8096f2a] Configuration changes for new deployment
- 4 files changed, 37 insertions(+), 68 deletions(-)
- rewrite config/httpd/production_rails_acdata.conf (90%)
-</pre>
-
-<pre>
-user@local $ git push
-Counting objects: 19, done.
-Delta compression using up to 2 threads.
-Compressing objects: 100% (10/10), done.
-Writing objects: 100% (10/10), 1.03 KiB, done.
-Total 10 (delta 9), reused 0 (delta 0)
-To git@github.com:seandmccarthy/acdata.git
-   0ff4e53..8096f2a  master -> master
-</pre>
-
 ## Deploying
 
-First time, from your development environment:
+Please note each of this commands will prompt for password (first prompt after run) this is you unix username password. 
+First time, from place where you have the code:
 
 <pre>
-$ cap production deploy:setup
-$ cap production deploy:update
+$ cap production_local deploy:setup
+$ cap production_local deploy:update
 </pre>
 
 The deploy:update task will prompt you for the database user password. This is the password you assigned to the acdata database role in the **Database Setup** section previously.
@@ -346,9 +296,9 @@ The deploy:update task will prompt you for the database user password. This is t
 Then execute the following to create the database and populate it.
 
 <pre>
-$ cap production deploy:db_create
-$ cap production deploy:schema_load
-$ cap production deploy:seed
+$ cap production_local deploy:db_create
+$ cap production_local deploy:schema_load
+$ cap production_local deploy:seed
 </pre>
 
 Ensure that the Apache user can read the web application files. Assuming the user you created has their own group, and the group has read permission to the web application files (e.g. /home/acdata/acdata-web), then you could add the Apache user to the group.
@@ -356,7 +306,7 @@ Ensure that the Apache user can read the web application files. Assuming the use
 Subsequent deployments will generally only need:
 
 <pre>
-$ cap production deploy:update
+$ cap production_local deploy:update
 </pre>
 
 ## Post Installation
