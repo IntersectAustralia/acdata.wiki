@@ -138,3 +138,9 @@ export LD_LIBRARY_PATH
 
 then run the open ldap steps as per the above instructions
 ```
+
+Alternatively, if you use the [Homebrew](http://mxcl.github.com/homebrew/) package manager, you can install both OpenLDAP and BerkeleyDB with the following command:
+
+```
+brew install openldap --with-berkeley-db
+```
