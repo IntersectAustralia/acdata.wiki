@@ -157,10 +157,11 @@ acdata@host code_base $ unzip master.zip
 
 Copy of the code is now in : code_base/acdata_master
 ## Install all dependencies 
+<pre>
 acdata@host $ cd
 acdata@host $ cd code_base/acdata_master
 acdata@host $ bundle install
-
+</pre>
 ## Edit Configuration
 
 You will need to edit a number of files before you can deploy. 
