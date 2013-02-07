@@ -43,8 +43,11 @@ Install the following RPMs:
 <pre>
 yum install gcc gcc-c++ patch readline readline-devel zlib zlib-devel libyaml-devel libffi-devel gd\
 openssl openssl-devel make bzip2 autoconf automake libtool bison httpd httpd-devel apr-devel apr-util-devel \
-mod_ssl mod_xsendfile ntp postgresql postgresql-libs postgresql-server postgresql-devel \ 
-curl curl-devel openssl openssl-devel tzdata libxml2 libxml2-devel libxslt libxslt-devel sqlite-devel git
+mod_ssl mod_xsendfile ntp postgresql postgresql-libs postgresql-server postgresql-devel 
+</pre>
+
+<pre>
+yum install curl curl-devel openssl openssl-devel tzdata libxml2 libxml2-devel libxslt libxslt-devel sqlite-devel git
 </pre>
 
 **If your system doesn't have a cron daemon installed** by default, you'll need one. Try <tt>cronie</tt> for CentOS 6 or greater.
