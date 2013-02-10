@@ -45,9 +45,15 @@ allow LPADv2? NO
 ```
 And try db:setup again
 
- 
+## OS X using Homebrew
 
-## Ubuntu/Debian Distributions Manual Method and Mac OS X
+If you use the [Homebrew](http://mxcl.github.com/homebrew/) package manager, you can install both OpenLDAP and BerkeleyDB with the following command:
+
+```
+brew install openldap --with-berkeley-db
+```
+
+## Ubuntu/Debian Distributions and OS X Manual Method
 
 Make sure you have the bdb (Berkeley DB Util and DB Dev - user Synaptic Package Manager to find them or for Mac see below) development package installed. (libdb-dev, db*-util)
 If you need to install them, here's some handy instructions: http://www.linuxfromscratch.org/blfs/view/svn/server/db.html
@@ -106,15 +112,7 @@ Ubuntu and Mac OS X
 sudo /usr/local/libexec/slapd
 ```
 
-## Testing
-
-Using `rake db:populate` will build a up the necessary directory structure in your local LDAP instance for development.
-
-Then you can do a test query:
-
-`ldapsearch \-D 'cn=admin,dc=localhost' \-W \-x \-b 'o=test,dc=localhost'`
-
-## Installing Berkeley DB on Mac
+## Installing Berkeley DB on OS X
 
 Download from [[http://download.oracle.com/berkeley-db/db-4.8.30.tar.gz]] and unpack, then run the following commands:
 
@@ -139,8 +137,12 @@ export LD_LIBRARY_PATH
 then run the open ldap steps as per the above instructions
 ```
 
-Alternatively, if you use the [Homebrew](http://mxcl.github.com/homebrew/) package manager, you can install both OpenLDAP and BerkeleyDB with the following command:
+## Testing
 
-```
-brew install openldap --with-berkeley-db
-```
+Using `rake db:populate` will build a up the necessary directory structure in your local LDAP instance for development.
+
+Then you can do a test query:
+
+`ldapsearch \-D 'cn=admin,dc=localhost' \-W \-x \-b 'o=test,dc=localhost'`
+
+
