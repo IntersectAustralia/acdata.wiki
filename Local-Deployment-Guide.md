@@ -342,7 +342,7 @@ When you just want to update the code leaving all setting and database untouched
 acdata@host $ cd
 acdata@host $ cd code_base
 acdata@host $ rm master.zip
-acdata@host $ rm -Rf acdata_master
+acdata@host $ rm -Rf acdata-master
 acdata@host code_base $ wget https://github.com/IntersectAustralia/acdata/archive/master.zip -O master.zip
 acdata@host code_base $ unzip master.zip
 acdata@host code_base $ cd acdata_master
