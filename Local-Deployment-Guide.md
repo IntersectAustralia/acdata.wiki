@@ -160,11 +160,11 @@ acdata@host code_base $ wget https://github.com/IntersectAustralia/acdata/archiv
 acdata@host code_base $ unzip master.zip
 </pre>
 
-Copy of the code is now in : code_base/acdata_master
+Copy of the code is now in : code_base/acdata-master
 ## Install all dependencies 
 <pre>
 acdata@host $ cd
-acdata@host $ cd code_base/acdata_master
+acdata@host $ cd code_base/acdata-master
 acdata@host $ bundle install
 </pre>
 ## Edit Configuration
@@ -350,16 +350,16 @@ acdata@host code_base $ cd acdata-master
 
 * Get a copy of yours previously changed config files 
 <pre>
-acdata@host acdata_master $./restore_config.sh <deploy_base_folder>
+acdata@host acdata-master $./restore_config.sh <deploy_base_folder>
 </pre>
 You need to specify <tt>deploy_base_folder</tt>. That is folder that you originally specified in <tt>production_local.rb</tt> file as <tt>:deploy_base</tt> during installation. In this example that would be:
 
 <pre>
-acdata@host acdata_master $./restore_config.sh /home/acdata
+acdata@host acdata-master $./restore_config.sh /home/acdata
 </pre>
 
 * Update the code
 
 <pre>
-acdata@host acdata_master $ cap production_local deploy:update_code
+acdata@host acdata-master $ cap production_local deploy:update_code
 </pre>
