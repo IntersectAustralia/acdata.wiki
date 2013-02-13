@@ -277,69 +277,13 @@ RailsEnv production
 
 You'll almost certainly want to have some form of https virtualhost configuration though, to at least keep your passwords from being intercepted when you login.
 
-The rails_acdata.conf should look similar to file below. As you can see we have removed the lines related to SSL.
-
-<pre>
-
-
-<VirtualHost gsw1-acdata-qa-test-vm.intersect.org.au>
-    ServerName gsw1-acdata-qa-test-vm.intersect.org.au
-    DocumentRoot /home/acdata/acdata-web/current/public
-
-   LoadModule passenger_module /home/acdata/.rvm/gems/ruby-1.9.3-p194@acdata/gems/passenger-3.0.19/ext/apache2/mod_passenger.so
-   PassengerRoot /home/acdata/.rvm/gems/ruby-1.9.3-p194@acdata/gems/passenger-3.0.19
-   PassengerRuby /home/acdata/.rvm/wrappers/ruby-1.9.3-p194@acdata/ruby
-
-    PassengerTempDir /home/acdata/tmp
-
-    ErrorLog logs/acdata_ssl_error_log
-    TransferLog logs/acdata_ssl_access_log
-    LogLevel warn
-
-    SetEnvIf User-Agent ".*MSIE.*" \
-         nokeepalive ssl-unclean-shutdown \
-         downgrade-1.0 force-response-1.0
-
-    CustomLog logs/acdata_ssl_request_log \
-          "%t %h %{SSL_PROTOCOL}x %{SSL_CIPHER}x \"%r\" %b"
-
-    # Uploads of up to 100MB permitted
-    LimitRequestBody 100000000
-
-    RailsEnv production
-
-    XSendFile on
-    XSendFilePath /home/acdata/data
-    XSendFilePath /tmp
-    <Directory /home/acdata/acdata-web/current/public>
-        AllowOverride all
-        Options -MultiViews
-        ExpiresActive On
-        ExpiresByType image/gif A2592000
-        ExpiresByType image/jpg A2592000
-        ExpiresByType image/png A2592000
-        ExpiresByType text/css A2592000
-        ExpiresByType application/x-javascript A2592000
-    </Directory>
-
-    FileETag MTime
-
-    RewriteEngine on
-    RewriteRule ^/help/?$ /help/index.php [L,R]
-    Alias /help/ /home/acdata/help/
-
-    <Directory /home/acdata/help>
-        Order allow,deny
-        Allow from all
-        DirectoryIndex index.php
-    </Directory>
-
-</VirtualHost>
+If you do not want to enable SSL then please remove the lines in the file that refer to SSL.  Please ensure you enter the correct Virtual Host and Server name. Also ensure the directories in that file reference the home directory of the acdata user you created.
 
 
 
 
-</pre>
+
+
 ### Authentication System Configuration (LDAP)
 
 Authentication is via LDAP. The UNSW instance of ACData uses the UNSW ActiveDirectory instance for authentication (which is only accessible to certain hosts on the UNSW network).
