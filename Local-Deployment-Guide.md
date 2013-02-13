@@ -41,7 +41,7 @@ Also enable yourself to ssh into the server as this user by adding your public k
 Install the following RPMs:
 
 <pre>
-yum install gcc gcc-c++ patch readline readline-devel zlib zlib-devel libyaml-devel libffi-devel gd\
+yum install gcc gcc-c++ patch readline readline-devel zlib zlib-devel libyaml-devel libffi-devel gd unzip \
 openssl openssl-devel make bzip2 autoconf automake libtool bison httpd httpd-devel apr-devel apr-util-devel \
 mod_ssl mod_xsendfile ntp postgresql postgresql-libs postgresql-server postgresql-devel 
 </pre>
