@@ -7,5 +7,5 @@ Key concepts are:
 * **Datasets** contain metadata and **Attachments**, and are related to a single **Instrument** 
 * **Instruments** are records of the various Analytical Centre instruments that specify what files are required for parsing the metadata for their associated datasets
 
-[View the full size diagram here](https://github.com/IntersectAustralia/acdata/raw/master/doc/domain_model.png)
-![Domain Model](https://github.com/IntersectAustralia/acdata/raw/master/doc/domain_model.png)
+[View the full size diagram here](https://github.com/IntersectAustralia/acdata/raw/master/doc/developer/domain-model.png)
+![Domain Model](https://github.com/IntersectAustralia/acdata/raw/master/doc/developer/domain-model.png)
