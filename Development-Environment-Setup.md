@@ -106,3 +106,13 @@ Start up a local server, then have a look around at http://localhost:3000
 rails s
 ```
 you can log in with your email address and Pass.123 (assuming your email is one of georgina, sq, diego, raul)
+
+If you encounter problem with tmpdir for local LDAP ladle when using ubuntu, please modify ladle.rb class to include tmpdir in the configuration.
+```
+$ladle = Ladle::Server.new(
+        :port   => 3897,
+        :ldif   => "lib/ladle/sample_data.ldif",
+        :domain => "dc=localhost",
+        :tmpdir => "{YOUR_TMP_DIR}"
+)
+```
