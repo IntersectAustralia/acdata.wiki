@@ -84,9 +84,19 @@ Ubuntu/Mac OS X: `/usr/local/etc/openldap/slapd.conf`
 
 (on Mac/Ubuntu you _may_ need to copy slapd.conf.example into slapd.conf)
 
-change suffix to fit your organisation (eg dc=localhost)
-change rootdn to reflect the change you made to suffix (e.g "cn=admin,dc=localhost")
-change the rootpw to be the encrypted string generated above
+change `suffix` to fit your organisation (eg `dc=localhost`)
+
+change `rootdn` to reflect the change you made to `suffix` (e.g `cn=admin,dc=localhost`)
+
+change the `rootpw` to be the encrypted string generated above
+
+make sure you have these schema loaded:
+```
+include   /usr/local/etc/openldap/schema/core.schema
+include   /usr/local/etc/openldap/schema/cosine.schema
+include   /usr/local/etc/openldap/schema/nis.schema
+include   /usr/local/etc/openldap/schema/inetorgperson.schema
+```
 
 Copy the file /etc/openldap/DB_CONFIG.example and put it into /var/lib/ldap as DB_CONFIG.
 
@@ -117,7 +127,7 @@ sudo /usr/local/libexec/slapd
 Download from [[http://download.oracle.com/berkeley-db/db-4.8.30.tar.gz]] and unpack, then run the following commands:
 
 
-```
+```shell
 cd db-4.8.30/build_unix/
 ../dist/configure LDFLAGS='-arch x86_64 -arch i386' CFLAGS='-arch x86_64 -arch i386'
 make
@@ -143,6 +153,8 @@ Using `rake db:populate` will build a up the necessary directory structure in yo
 
 Then you can do a test query:
 
-`ldapsearch \-D 'cn=admin,dc=localhost' \-W \-x \-b 'o=test,dc=localhost'`
+```shell
+ldapsearch -D 'cn=admin,dc=localhost' -W -x -b 'o=unsw,dc=localhost'
+```
 
 
