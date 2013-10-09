@@ -286,9 +286,37 @@ If you do not want to enable SSL then please remove the lines in the file that r
 
 ### Authentication System Configuration (LDAP)
 
-Authentication is via LDAP. The UNSW instance of ACData uses the UNSW ActiveDirectory instance for authentication (which is only accessible to certain hosts on the UNSW network).
+Authentication is via LDAP. **CREATE** a new ``config/ldap.yml`` with following contents:
 
-If you are using another directory for authentication then change the configuration in <tt>config/ldap.yml</tt> appropriately.
+```shell
+## Authorizations
+# Uncomment out the merging for each environment that you'd like to include.
+# You can also just copy and paste the tree (do not include the "authorizations") to each
+# environment if you need something different per environment.
+authorizations: &AUTHORIZATIONS
+  ## Requires config.ldap_check_attributes in devise.rb to be true
+  ## Can have multiple attributes and values, must match all to be authorized
+  require_attribute:
+    objectClass: inetOrgPerson
+
+## Environments
+production:
+  host: HOSTNAME
+  port: 389
+  attribute: cn
+  base: BASE_DN
+  admin_user: ADMIN_USER_DN
+  admin_password: ADMIN_USER_PASSWORD
+  ssl: false
+
+```
+
+Replace HOSTNAME/BASE_DN/ADMIN_USER_DN/ADMIN_USER_PASSWORD with your settings. Usually your system administrator should know all the details of these settings.
+
+The UNSW instance of ACData uses the UNSW ActiveDirectory instance for authentication (which is only accessible to certain hosts on the UNSW network).
+
+If you are using another directory for authentication then change the configuration in ``config/ldap.yml`` appropriately.
+
 
 ### Initial Users
 
