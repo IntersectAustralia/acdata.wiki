@@ -17,7 +17,7 @@ rvm install ruby-1.9.3-p194
 ```
 Install PostgreSQL (Centos)
 ```
-sudo yum install postgresql84 postgresql84-server
+sudo yum install postgresql postgresql-server postgresql-devel
 sudo /etc/init.d/postgresql start
 ```
 Install PostgreSQL (Mac)
