@@ -79,6 +79,7 @@ follow the prompts, copy the generated password string
 Edit the configuration file
 
 CentOS/Redhat: `/etc/openldap/slapd.conf`
+
 ensure slapd.d doesnt exist in openldap (eg  mv /etc/openldap/slapd.d ~/temp)
 
 Ubuntu/Mac OS X: `/usr/local/etc/openldap/slapd.conf`
