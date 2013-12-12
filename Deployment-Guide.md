@@ -359,6 +359,14 @@ Subsequent deployments will generally only need:
 $ cap production deploy:update
 </pre>
 
+To perform a full redeploy run:
+
+<pre>
+$ cap production deploy:full_redeploy
+#To redeploy with migrations being performed automatically run
+$ cap production deploy:safe
+</pre>
+
 ## Post Installation
 
 You will have a bare deployment configuration file called <tt>acdata_deploy_config.yml</tt> deployed into the <tt>deploy_config_root</tt> directory you configured in the <tt>config/acdata_config.yml</tt> file (e.g. into /home/acdata/data).
