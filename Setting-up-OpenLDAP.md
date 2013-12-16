@@ -114,19 +114,17 @@ CentOS:
 
 Redhat based Linux:
 
+```
+$ sudo service slapd start
+```
+
+Ensure slapd service starts even after server reboot
 
 ```
-$ sudo service ldap start
-```
-
-Ensure ldap service starts even after server reboot
-
-```
-$ sudo chkconfig --level 345 ldap on
+$ sudo chkconfig --level 345 slapd on
 ```
 
 Ubuntu and Mac OS X
-
 
 ```
 sudo /usr/local/libexec/slapd
