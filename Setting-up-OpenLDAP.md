@@ -157,6 +157,15 @@ then run the open ldap steps as per the above instructions
 
 ## Testing
 
+Make sure rake,populate,faker get ready.
+
+```
+gem install populator
+```
+```
+gem install faker
+```
+
 Using `rake db:populate` will build a up the necessary directory structure in your local LDAP instance for development.
 
 Then you can do a test query:
