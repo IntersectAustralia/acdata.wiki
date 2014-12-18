@@ -51,6 +51,7 @@ If you use the [Homebrew](http://mxcl.github.com/homebrew/) package manager, you
 
 ```
 brew install homebrew/dupes/openldap --with-berkeley-db
+```
 
 ## Ubuntu/Debian Distributions and OS X Manual Method
 
@@ -172,4 +173,3 @@ Then you can do a test query:
 ```shell
 ldapsearch -D 'cn=admin,dc=localhost' -W -x -b 'o=unsw,dc=localhost'
 ```
-
