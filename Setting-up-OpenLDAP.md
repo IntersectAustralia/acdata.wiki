@@ -50,8 +50,7 @@ And try db:setup again
 If you use the [Homebrew](http://mxcl.github.com/homebrew/) package manager, you can install both OpenLDAP and BerkeleyDB with the following command:
 
 ```
-brew install openldap --with-berkeley-db
-```
+brew install homebrew/dupes/openldap --with-berkeley-db
 
 ## Ubuntu/Debian Distributions and OS X Manual Method
 
@@ -173,5 +172,4 @@ Then you can do a test query:
 ```shell
 ldapsearch -D 'cn=admin,dc=localhost' -W -x -b 'o=unsw,dc=localhost'
 ```
-
 
