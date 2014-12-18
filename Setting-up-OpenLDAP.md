@@ -124,10 +124,16 @@ Ensure slapd service starts even after server reboot
 $ sudo chkconfig --level 345 slapd on
 ```
 
-Ubuntu and Mac OS X
+Ubuntu
 
 ```
 sudo /usr/local/libexec/slapd
+```
+
+Mac OS X
+
+```
+sudo /usr/libexec/slapd
 ```
 
 ## Installing Berkeley DB on OS X
