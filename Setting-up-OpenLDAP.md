@@ -103,10 +103,10 @@ include   /usr/local/etc/openldap/schema/inetorgperson.schema
 ```
 
 Copy the file `/etc/openldap/DB_CONFIG.example` and put it into `/var/lib/ldap` as `DB_CONFIG`.
-
-**CentOS:**
+Before copying, make sure the folder is created.
 ```
-# cp /usr/share/openldap-servers/DB_CONFIG.example /var/lib/ldap/DB_CONFIG
+# sudo mkdir -vp /var/lib/ldap
+# sudo cp -v /usr/share/openldap-servers/DB_CONFIG.example /var/lib/ldap/DB_CONFIG
 ```
 
 ## Start the LDAP server
