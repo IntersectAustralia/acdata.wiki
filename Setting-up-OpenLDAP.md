@@ -151,6 +151,11 @@ sudo /usr/local/libexec/slapd
 sudo /usr/libexec/slapd
 ```
 
+If the daemon somehow fails to start, you can use the following command to view the logs:
+```
+sudo /usr/libexec/slapd -d3
+```
+
 ## Installing Berkeley DB (version 4) on OS X
 
 See instructions above.
