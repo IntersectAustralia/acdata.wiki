@@ -102,6 +102,19 @@ include   /usr/local/etc/openldap/schema/nis.schema
 include   /usr/local/etc/openldap/schema/inetorgperson.schema
 ```
 
+In macOS, you might encounter that the following message while starting up `slapd`:
+
+> Unrecognized database type (mdb)
+
+Then you have to change the database type to `ldif` (I tried to install LMDB via Homebrew, and enabled the module `back_mdb.la`, the problem still exists). Edit the lines below:
+```
+database        ldif
+#maxsize        1073741824
+#index  objectClass     eq
+```
+
+Differences between various database types are explained [here](https://www.openldap.org/doc/admin24/backends.html).
+
 Copy the config file to the required location:
 
 ```
@@ -133,48 +146,25 @@ $ sudo chkconfig --level 345 slapd on
 sudo /usr/local/libexec/slapd
 ```
 
-**macOSX**
+**macOS**
 ```
 sudo /usr/libexec/slapd
 ```
 
-## Installing Berkeley DB on OS X
+## Installing Berkeley DB (version 4) on OS X
 
-Download from [[http://download.oracle.com/berkeley-db/db-4.8.30.tar.gz]] and unpack, then run the following commands:
-
-
-```shell
-cd db-4.8.30/build_unix/
-../dist/configure LDFLAGS='-arch x86_64 -arch i386' CFLAGS='-arch x86_64 -arch i386'
-make
-sudo make install
-
-check that its worked using:
-/usr/local/BerkeleyDB.4.8/bin/db_archive -V
-
-set some flags:
-CPPFLAGS="-I/usr/local/BerkeleyDB.4.8/include"
-export CPPFLAGS
-LDFLAGS="-L/usr/local/lib -L/usr/local/BerkeleyDB.4.8/lib -R/usr/local/BerkeleyDB.4.8/lib"
-export LDFLAGS
-LD_LIBRARY_PATH="/usr/local/BerkeleyDB.4.8/lib"
-export LD_LIBRARY_PATH
-
-then run the open ldap steps as per the above instructions
-```
+See instructions above.
 
 ## Testing
 
-Make sure rake,populate,faker get ready.
+Make sure `rake`, `populate`, `faker` get ready.
 
 ```
 gem install populator
-```
-```
 gem install faker
 ```
 
-Using `rake db:populate` will build a up the necessary directory structure in your local LDAP instance for development.
+Using `rake db:populate` will build the necessary directory structure in your local LDAP instance for development.
 
 Then you can do a test query:
 
