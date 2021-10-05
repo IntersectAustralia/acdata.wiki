@@ -102,6 +102,12 @@ include   /usr/local/etc/openldap/schema/nis.schema
 include   /usr/local/etc/openldap/schema/inetorgperson.schema
 ```
 
+Copy the config file to the required location:
+
+```
+sudo cp -v /usr/local/etc/openldap/slapd.conf /etc/openldap
+```
+
 Copy the file `/etc/openldap/DB_CONFIG.example` and put it into `/var/lib/ldap` as `DB_CONFIG`.
 Before copying, make sure the folder is created.
 ```
