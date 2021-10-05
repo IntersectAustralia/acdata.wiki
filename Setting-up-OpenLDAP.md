@@ -156,6 +156,11 @@ If the daemon somehow fails to start, you can use the following command to view 
 sudo /usr/libexec/slapd -d3
 ```
 
+To verify whether the OpenLDAP is running, you can check whether it's listening to port 389:
+```
+netstat -an | grep 389
+```
+
 ## Installing Berkeley DB (version 4) on OS X
 
 See instructions above.
