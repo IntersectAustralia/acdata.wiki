@@ -56,7 +56,7 @@ brew install berkeley-db@4 openldap
 ## Ubuntu/Debian Distributions and OS X Manual Method
 
 Make sure you have the bdb (Berkeley DB Util and DB Dev - user Synaptic Package Manager to find them or for Mac see below) development package installed. (libdb-dev, db*-util)
-If you need to install them, here's some handy instructions: http://www.linuxfromscratch.org/blfs/view/svn/server/db.html
+If you need to install them, here are some handy instructions: http://www.linuxfromscratch.org/blfs/view/svn/server/db.html
 
 Download the latest [OpenLDAP release](http://www.openldap.org/software/download/)
 
@@ -74,26 +74,25 @@ $ sudo make install
 ```
 $ slappasswd
 ```
-follow the prompts, copy the generated password string
+
+`slappasswd` is the OpenLDAP password utility. Follow the prompts, copy the generated password string.
 
 Edit the configuration file
 
-CentOS/Redhat: `/etc/openldap/slapd.conf`
+**CentOS/Redhat: `/etc/openldap/slapd.conf`**
 ```
 # cp /usr/share/openldap-servers/slapd.conf.obsolete /etc/openldap/slapd.conf
 ```
 
-Ensure slapd.d doesn't exist in /etc/openldap directory. (e.g. ` mv /etc/openldap/slapd.d ~/temp`)
+Ensure `slapd.d` doesn't exist in `/etc/openldap` directory. (e.g. ` mv /etc/openldap/slapd.d ~/temp`)
 
-Ubuntu/Mac OS X: `/usr/local/etc/openldap/slapd.conf`
+**Ubuntu/Mac OS X: `/usr/local/etc/openldap/slapd.conf`**
 
-(on Mac/Ubuntu you _may_ need to copy slapd.conf.example into slapd.conf)
+(on Mac/Ubuntu you _may_ need to copy `slapd.conf.example` into `slapd.conf`)
 
-change `suffix` to fit your organisation (eg `dc=localhost`)
-
-change `rootdn` to reflect the change you made to `suffix` (e.g `cn=admin,dc=localhost`)
-
-change the `rootpw` to be the encrypted string generated above
+* change `suffix` to fit your organisation (eg `dc=localhost`)
+* change `rootdn` to reflect the change you made to `suffix` (e.g `cn=admin,dc=localhost`)
+* change the `rootpw` to be the encrypted string generated above
 
 make sure you have these schema loaded:
 ```
@@ -103,35 +102,32 @@ include   /usr/local/etc/openldap/schema/nis.schema
 include   /usr/local/etc/openldap/schema/inetorgperson.schema
 ```
 
-Copy the file /etc/openldap/DB_CONFIG.example and put it into /var/lib/ldap as DB_CONFIG.
+Copy the file `/etc/openldap/DB_CONFIG.example` and put it into `/var/lib/ldap` as `DB_CONFIG`.
 
-CentOS:
+**CentOS:**
 ```
 # cp /usr/share/openldap-servers/DB_CONFIG.example /var/lib/ldap/DB_CONFIG
 ```
 
-## Start the ldap server
+## Start the LDAP server
 
-Redhat based Linux:
-
+**Redhat-based Linux:**
 ```
 $ sudo service slapd start
 ```
 
-Ensure slapd service starts even after server reboot
+Ensure `slapd` service starts even after server reboot
 
 ```
 $ sudo chkconfig --level 345 slapd on
 ```
 
-Ubuntu
-
+**Ubuntu**
 ```
 sudo /usr/local/libexec/slapd
 ```
 
-Mac OS X
-
+**macOSX**
 ```
 sudo /usr/libexec/slapd
 ```
